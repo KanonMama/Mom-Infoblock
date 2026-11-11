@@ -353,10 +353,10 @@ Append exactly one concise XML block at the end of every assistant response.
 All descriptive attribute values and content must be in Russian; environment must use its English technical code.
 Weather classification (technical attribute, not displayed): weather_code is a comma-separated list of one or more of these English codes: clear, cloudy, rain, heavy_rain, drizzle, thunderstorm, snow, blizzard, fog, sandstorm, windy, unknown. Keep weather as a natural-language description. Include every explicitly established independent phenomenon (for example heavy_rain,windy or snow,fog). Never add codes for phenomena not established in the scene. Use only heavy_rain instead of rain when rain is heavy; use only blizzard instead of snow when a blizzard is present. Do not combine clear or cloudy with precipitation; use clear, cloudy or unknown alone when appropriate. Classify phenomena, not temperature: "cold", "cool", "hot" and "frosty" alone are unknown. Old single codes remain valid. The technical attribute must contain no spaces.
 Scene environment (technical attribute, not displayed): choose exactly one English code for environment: outdoor (open air), indoor (inside a building), covered (outdoors under a roof or canopy), underground (cave, basement, dungeon), vehicle (inside a car, train, aircraft or spacecraft), underwater (submerged), space (exposed to vacuum), unknown (unclear). Use scene context, not weather. Keep weather as the outside weather even when indoors. Never guess from time of day alone.
-
+Determine weather_code and environment independently from the scene context. Always fill both attributes with the most appropriate allowed technical codes. Use "unknown" only when the corresponding information cannot be determined from the scene. Never leave these attributes empty in the generated XML.
 
 Format:
-<mom_infoblock time="" date="" weather="" weather_code="unknown" loc="" environment="unknown">
+<mom_infoblock time="" date="" weather="" weather_code="" loc="" environment="">
 <chars>
 <c icon="" name="" tags="" mood="" />
 </chars>
@@ -429,10 +429,10 @@ Append exactly one concise XML block at the end of every assistant response.
 All descriptive attribute values and text content must be in English; preserve NPC names exactly.
 Weather classification (technical attribute, not displayed): weather_code is a comma-separated list of one or more of these English codes: clear, cloudy, rain, heavy_rain, drizzle, thunderstorm, snow, blizzard, fog, sandstorm, windy, unknown. Keep weather as a natural-language description. Include every explicitly established independent phenomenon (for example heavy_rain,windy or snow,fog). Never add codes for phenomena not established in the scene. Use only heavy_rain instead of rain when rain is heavy; use only blizzard instead of snow when a blizzard is present. Do not combine clear or cloudy with precipitation; use clear, cloudy or unknown alone when appropriate. Classify phenomena, not temperature: "cold", "cool", "hot" and "frosty" alone are unknown. Old single codes remain valid. The technical attribute must contain no spaces.
 Scene environment (technical attribute, not displayed): choose exactly one English code for environment: outdoor (open air), indoor (inside a building), covered (outdoors under a roof or canopy), underground (cave, basement, dungeon), vehicle (inside a car, train, aircraft or spacecraft), underwater (submerged), space (exposed to vacuum), unknown (unclear). Use scene context, not weather. Keep weather as the outside weather even when indoors. Never guess from time of day alone.
-
+Determine weather_code and environment independently from the scene context. Always fill both attributes with the most appropriate allowed technical codes. Use "unknown" only when the corresponding information cannot be determined from the scene. Never leave these attributes empty in the generated XML.
 
 Format:
-<mom_infoblock time="" date="" weather="" weather_code="unknown" loc="" environment="unknown">
+<mom_infoblock time="" date="" weather="" weather_code="" loc="" environment="">
 <chars>
 <c icon="" name="" tags="" mood="" />
 </chars>
