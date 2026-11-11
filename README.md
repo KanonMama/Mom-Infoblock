@@ -149,3 +149,12 @@ In short:
 - **Saving Tokens:** If you want to save context tokens, you can disable **NPC Thoughts** or **Chronicle** in the extension settings at any time — the prompt will automatically adjust.
 - **Standalone Dossier & Notepad:** If you only want the Dossier viewer and local Notepad without the XML dashboard, check out the standalone lightweight extension:
   👉 **[KanonNotes](https://github.com/KanonMama/KanonNotes)**
+
+
+## Mom Effects — optional integration
+
+Mom Infoblock can send the generated scene's **weather, game time and environment** to the standalone [Mom Effects](https://github.com/KanonMama/Mom-Effects) extension. Integration is optional; Infoblock remains fully usable on its own.
+
+Scene metadata includes the visible weather description and a technical `weather_code` (which can hold multiple values, e.g. `heavy_rain,windy`), along with an `environment` hint (`indoor`, `outdoor`, `covered`, `underground`, `vehicle`, `underwater`, `space` or `unknown`). The model may omit or misclassify values; existing older chats may be parsed heuristically.
+
+Mom Effects controls the visuals independently.

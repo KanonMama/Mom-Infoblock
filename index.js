@@ -65,6 +65,8 @@ const kDefaultState = {
         time: "???",
         date: "???",
         weather: "???",
+        weatherCode: "unknown",
+        environment: "unknown",
         loc: "???"
     },
     chars: [],
@@ -348,10 +350,13 @@ const kLangMap = {
 
 const kSystemPromptRu = `Mom Infoblock:
 Append exactly one concise XML block at the end of every assistant response.
-All attribute values and content must be in Russian.
+All descriptive attribute values and content must be in Russian; environment must use its English technical code.
+Weather classification (technical attribute, not displayed): weather_code is a comma-separated list of one or more of these English codes: clear, cloudy, rain, heavy_rain, drizzle, thunderstorm, snow, blizzard, fog, sandstorm, windy, unknown. Keep weather as a natural-language description. Include every explicitly established independent phenomenon (for example heavy_rain,windy or snow,fog). Never add codes for phenomena not established in the scene. Use only heavy_rain instead of rain when rain is heavy; use only blizzard instead of snow when a blizzard is present. Do not combine clear or cloudy with precipitation; use clear, cloudy or unknown alone when appropriate. Classify phenomena, not temperature: "cold", "cool", "hot" and "frosty" alone are unknown. Old single codes remain valid. The technical attribute must contain no spaces.
+Scene environment (technical attribute, not displayed): choose exactly one English code for environment: outdoor (open air), indoor (inside a building), covered (outdoors under a roof or canopy), underground (cave, basement, dungeon), vehicle (inside a car, train, aircraft or spacecraft), underwater (submerged), space (exposed to vacuum), unknown (unclear). Use scene context, not weather. Keep weather as the outside weather even when indoors. Never guess from time of day alone.
+
 
 Format:
-<mom_infoblock time="" date="" weather="" loc="">
+<mom_infoblock time="" date="" weather="" weather_code="unknown" loc="" environment="unknown">
 <chars>
 <c icon="" name="" tags="" mood="" />
 </chars>
@@ -422,9 +427,12 @@ Before sending, verify:
 const kSystemPromptEn = `Mom Infoblock:
 Append exactly one concise XML block at the end of every assistant response.
 All descriptive attribute values and text content must be in English; preserve NPC names exactly.
+Weather classification (technical attribute, not displayed): weather_code is a comma-separated list of one or more of these English codes: clear, cloudy, rain, heavy_rain, drizzle, thunderstorm, snow, blizzard, fog, sandstorm, windy, unknown. Keep weather as a natural-language description. Include every explicitly established independent phenomenon (for example heavy_rain,windy or snow,fog). Never add codes for phenomena not established in the scene. Use only heavy_rain instead of rain when rain is heavy; use only blizzard instead of snow when a blizzard is present. Do not combine clear or cloudy with precipitation; use clear, cloudy or unknown alone when appropriate. Classify phenomena, not temperature: "cold", "cool", "hot" and "frosty" alone are unknown. Old single codes remain valid. The technical attribute must contain no spaces.
+Scene environment (technical attribute, not displayed): choose exactly one English code for environment: outdoor (open air), indoor (inside a building), covered (outdoors under a roof or canopy), underground (cave, basement, dungeon), vehicle (inside a car, train, aircraft or spacecraft), underwater (submerged), space (exposed to vacuum), unknown (unclear). Use scene context, not weather. Keep weather as the outside weather even when indoors. Never guess from time of day alone.
+
 
 Format:
-<mom_infoblock time="" date="" weather="" loc="">
+<mom_infoblock time="" date="" weather="" weather_code="unknown" loc="" environment="unknown">
 <chars>
 <c icon="" name="" tags="" mood="" />
 </chars>
@@ -1032,7 +1040,28 @@ function LoadState() {
     }
 }
 
+// Public, read-only scene bridge for optional companion extensions.
+// The event contains scene metadata only; no chat messages or character content.
+function PublishSceneToCompanions() {
+    const context = GetContextSafe();
+    const scene = gState?.scene || {};
+    const detail = {
+        version: 1,
+        chatId: context.chatId == null ? null : String(context.chatId),
+        characterId: context.characterId == null ? null : String(context.characterId),
+        time: String(scene.time || ''),
+        weather: String(scene.weather || ''),
+        weatherCode: String(scene.weatherCode || ''),
+        environment: String(scene.environment || 'unknown'),
+        date: String(scene.date || ''),
+        location: String(scene.loc || '')
+    };
+    window.__momInfoblockScene = detail;
+    window.dispatchEvent(new CustomEvent('mom-infoblock:scene-update', { detail }));
+}
+
 function SaveState() {
+    PublishSceneToCompanions();
     try {
         localStorage.setItem(GetStateKey(), JSON.stringify(gState));
     } catch (error) {
@@ -1285,6 +1314,8 @@ function NormalizeImportedState(input) {
             time: source.time || state.scene.time,
             date: source.date || state.scene.date,
             weather: source.weather || state.scene.weather,
+            weatherCode: source.weatherCode || "unknown",
+            environment: source.environment || "unknown",
             loc: source.loc || state.scene.loc
         };
     }
@@ -1574,6 +1605,8 @@ function ParseMomInfoblock(text) {
             time: root.getAttribute("time") || "???",
             date: root.getAttribute("date") || "???",
             weather: root.getAttribute("weather") || "???",
+            weatherCode: root.getAttribute("weather_code") || "unknown",
+            environment: root.getAttribute("environment") || "unknown",
             loc: root.getAttribute("loc") || "???"
         },
         chars: [],
@@ -4304,6 +4337,7 @@ function OnChatChanged() {
     }
 
     LoadState();
+    PublishSceneToCompanions();
     LoadNotes();
     LoadPinnedNpcs();
     UpdateStatusDisplay();
