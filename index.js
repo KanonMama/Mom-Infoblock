@@ -1672,6 +1672,23 @@ function ParseMomInfoblock(text) {
 
     const thk = doc.querySelector("thk");
 
+    // Keep the original payload for DOM cleanup, independently of NPC ownership
+    // resolution and the length limits used by the board.
+    parsed.rawThoughtPayload = [];
+    if (thk) {
+        const rawThoughts = [...thk.querySelectorAll(":scope > t")];
+        if (rawThoughts.length) {
+            for (const node of rawThoughts) {
+                const text = String(node.textContent || "").trim();
+                const name = String(node.getAttribute("name") || "").trim();
+                if (text) parsed.rawThoughtPayload.push(text);
+                if (name && text) parsed.rawThoughtPayload.push(`${name}: ${text}`);
+            }
+        } else {
+            parsed.rawThoughtPayload.push(...String(thk.textContent || "").split(/\r?\n/).map(line => line.trim()).filter(Boolean));
+        }
+    }
+
     if (thk && gThoughtsEnabled) {
         const structuredThoughts = [...thk.querySelectorAll(":scope > t")]
             .map(node => {
@@ -3319,10 +3336,11 @@ function GetElementTextWithBreaks(element) {
     return String(clone.textContent || "");
 }
 
-function RemoveTrailingInfoblockPayload(messageTextEl, parsed) {
+function RemoveTrailingInfoblockPayload(messageTextEl, parsed, message = null) {
     if (!messageTextEl || !parsed) return;
 
     const payloadItems = [
+        ...(gHideThoughtLeaks ? parsed.rawThoughtPayload || [] : []),
         ...(gHideThoughtLeaks ? parsed.thoughts || [] : [])
             .map(thought => thought?.text),
 
@@ -3344,6 +3362,27 @@ function RemoveTrailingInfoblockPayload(messageTextEl, parsed) {
 
     const payloadSet = new Set(payloadItems);
     const blockSelector = "p, li, blockquote, div";
+    const main = String(message?.mes || "");
+    const display = message?.extra?.display_text;
+    const hasExternalDisplay = Boolean(main && typeof display === "string" &&
+        display.startsWith(main + "\n") && display.slice(main.length).trim());
+
+    // ExtBlocks appends visible content after the infoblock. A non-payload
+    // paragraph in that suffix is not the end of the cleanup region.
+    // Protect actual narrative and external text, even if they repeat a thought.
+    const protectedText = [];
+    if (hasExternalDisplay) {
+        const narrative = main.replace(parsed.rawXml || "", "");
+        for (const source of [narrative, display.slice(main.length)]) {
+            protectedText.push(NormalizeInfoblockPayloadText(source));
+            const plain = new DOMParser().parseFromString(source, "text/html").body.textContent;
+            protectedText.push(NormalizeInfoblockPayloadText(plain));
+        }
+    }
+    const isPayloadText = value => payloadSet.has(value) &&
+        (!hasExternalDisplay || !protectedText.some(text => text.includes(value)));
+    const mediaSelector = "img, video, audio, canvas, svg, .iig-img-wrap, .iig-img-actions, .iig-loading-placeholder, .iig-error-placeholder";
+
 
     const candidates = [...messageTextEl.querySelectorAll(blockSelector)]
         .filter(element => {
@@ -3356,6 +3395,8 @@ function RemoveTrailingInfoblockPayload(messageTextEl, parsed) {
         const element = candidates[index];
 
         if (!element.isConnected) continue;
+        // Never remove media or its controls, including loading placeholders.
+        if (element.closest(mediaSelector) || element.querySelector(mediaSelector)) continue;
 
         const rawText = GetElementTextWithBreaks(element);
         const lines = rawText
@@ -3370,28 +3411,22 @@ function RemoveTrailingInfoblockPayload(messageTextEl, parsed) {
         const wholeText = NormalizeInfoblockPayloadText(rawText);
 
         const isPayload =
-            payloadSet.has(wholeText) ||
-            lines.every(line => payloadSet.has(line));
+            isPayloadText(wholeText) ||
+            lines.every(isPayloadText);
 
         if (isPayload) {
             element.remove();
             continue;
         }
 
-        // Если внутри элемента только कुछ тех. подписи от генератора картинок или медиа —
-        // не считаем это концом проверки, но и сам элемент не удаляем.
-        if (element.querySelector("img, video, audio, canvas, svg")) {
-            continue;
-        }
-
         // Если в одном абзаце склеились несколько мыслей через перенос строки —
         // вырезаем именно строчки мыслей из текстовых нод.
-        if (lines.some(line => payloadSet.has(line))) {
+        if (!hasExternalDisplay && lines.some(isPayloadText)) {
             const keptLines = rawText
                 .split(/\r?\n/)
                 .filter(line => {
                     const norm = NormalizeInfoblockPayloadText(line);
-                    return !norm || !payloadSet.has(norm);
+                    return !norm || !isPayloadText(norm);
                 });
 
             if (!keptLines.join("").trim()) {
@@ -3402,17 +3437,17 @@ function RemoveTrailingInfoblockPayload(messageTextEl, parsed) {
             continue;
         }
 
-        break;
+        if (!hasExternalDisplay) break;
     }
 }
 
-function RenderBoardIntoMessage(mesTextEl, state, parsed) {
+function RenderBoardIntoMessage(mesTextEl, state, parsed, message = null) {
     if (!mesTextEl || !parsed) return;
 
     CleanupRawXmlDom(mesTextEl);
     RemoveRawXmlFromText(mesTextEl);
     CleanupRawXmlDom(mesTextEl);
-    RemoveTrailingInfoblockPayload(mesTextEl, parsed);
+    RemoveTrailingInfoblockPayload(mesTextEl, parsed, message);
     CleanupEmptyMessageNodes(mesTextEl);
 
     if (!ShouldRenderInline()) {
@@ -3513,7 +3548,7 @@ function ReprocessChat() {
         CleanupRawXmlDom(mesTextEl);
 
         if (parsed) {
-            RemoveTrailingInfoblockPayload(mesTextEl, parsed);
+            RemoveTrailingInfoblockPayload(mesTextEl, parsed, msg);
             CleanupEmptyMessageNodes(mesTextEl);
         }
 
@@ -3525,7 +3560,7 @@ function ReprocessChat() {
         }
 
         rollingState = ApplyParsedToState(parsed, rollingState);
-        RenderBoardIntoMessage(mesTextEl, rollingState, parsed);
+        RenderBoardIntoMessage(mesTextEl, rollingState, parsed, msg);
     });
 
     const dismissed = GetDismissedChronicleSet();
