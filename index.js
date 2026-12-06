@@ -832,6 +832,87 @@ function SignedText(value) {
     return n >= 0 ? `+${n}` : `${n}`;
 }
 
+// Same display-only rule as the standalone compatibility JSON.
+const kDisplayOnlyRegex = Object.freeze({
+    "id": "feb62a36-cba5-44a6-b8f7-dee8e8f4006a",
+    "scriptName": "Mom-Infoblock — hide raw XML (display only)",
+    "findRegex": "/<mom_infoblock\\b[^>]*>[\\s\\S]*?<\\/mom_infoblock\\s*>/gi",
+    "replaceString": "",
+    "trimStrings": [],
+    "placement": [
+        2
+    ],
+    "disabled": false,
+    "markdownOnly": true,
+    "promptOnly": false,
+    "runOnEdit": true,
+    "substituteRegex": 0,
+    "minDepth": null,
+    "maxDepth": null
+});
+
+// The built-in Regex engine reads extensionSettings.regex on each render.
+// Never touch other scripts or the stored chat. The MIB switches own this
+// particular rule; a manually imported identical rule is reused.
+function SyncDisplayOnlyRegex() {
+    try {
+        const ctx = GetContextSafe();
+        const settings = ctx.extensionSettings;
+        if (!settings || typeof ctx.saveSettingsDebounced !== "function") return false;
+        const enabled = Boolean(gEnabled && gHideRaw);
+        if (!Array.isArray(settings.regex)) {
+            if (!enabled || settings.regex != null) return false;
+            settings.regex = [];
+        }
+
+        const scripts = settings.regex;
+        const sameRule = script => script &&
+            script.findRegex === kDisplayOnlyRegex.findRegex &&
+            script.replaceString === "" &&
+            Array.isArray(script.trimStrings) && script.trimStrings.length === 0 &&
+            Array.isArray(script.placement) && script.placement.length === 1 &&
+            script.placement[0] === 2 &&
+            script.markdownOnly === true && script.promptOnly === false &&
+            script.runOnEdit === true && Number(script.substituteRegex) === 0 &&
+            script.minDepth == null && script.maxDepth == null;
+
+        const owned = scripts.filter(script => script &&
+            (script.id === kDisplayOnlyRegex.id ||
+             script.scriptName === kDisplayOnlyRegex.scriptName) && sameRule(script));
+        let changed = false;
+
+        if (owned.length) {
+            for (const script of owned) {
+                if (script.disabled !== !enabled) {
+                    script.disabled = !enabled;
+                    changed = true;
+                }
+            }
+        } else if (enabled) {
+            // Do not overwrite an edited rule or a conflicting ID/name.
+            if (scripts.some(script => script &&
+                (script.id === kDisplayOnlyRegex.id ||
+                 script.scriptName === kDisplayOnlyRegex.scriptName))) {
+                console.warn("[MIB] Display-only Regex rule was modified; leaving it untouched.");
+                return false;
+            }
+            // Respect equivalent user-created rules under another name.
+            if (scripts.some(sameRule)) return false;
+            scripts.push({ ...kDisplayOnlyRegex, placement: [2], trimStrings: [] });
+            changed = true;
+        }
+
+        if (changed) {
+            ctx.saveSettingsDebounced();
+            console.log("[MIB] Display-only Regex:", enabled ? "enabled" : "disabled");
+        }
+        return changed;
+    } catch (error) {
+        console.warn("[MIB] Could not sync display-only Regex:", error);
+        return false;
+    }
+}
+
 function LoadSettings() {
     gEnabled = localStorage.getItem(kEnabledKey) === "true";
     gLang = localStorage.getItem(kLangKey) || "ru";
@@ -853,6 +934,7 @@ function LoadSettings() {
     gInjectNotes = localStorage.getItem(kInjectNotesKey) === "true";
 
     LoadCharacterBoundStyleIfPresent();
+    SyncDisplayOnlyRegex();
 }
 
 function SaveSettings() {
@@ -874,6 +956,7 @@ function SaveSettings() {
     localStorage.setItem(kFontSizeKey, gFontSize);
     localStorage.setItem(kThoughtsEnabledKey, String(gThoughtsEnabled));
     localStorage.setItem(kInjectNotesKey, String(gInjectNotes));
+    SyncDisplayOnlyRegex();
 
     if (HasCharacterBoundStyle()) {
         SaveCharacterBoundStyle();
@@ -4418,6 +4501,7 @@ function WireSettings() {
 }
 
 function OnChatChanged() {
+    SyncDisplayOnlyRegex();
     gCollapsedRels.clear();
 
     if (!LoadCharacterBoundStyleIfPresent()) {
