@@ -52,6 +52,17 @@ Then:
 3. Check **Enable Mom Infoblock**.
 4. Choose your preferred language (`RU` / `EN`), display mode, and open the `◈` menu on the board to pick your theme and bar style.
 
+
+### Automatic Regex compatibility
+
+When Mom Infoblock is enabled and **Hide raw XML from messages** is checked (the default), the extension automatically registers and enables a global rule in SillyTavern's built-in **Regex** extension: `Mom-Infoblock — hide raw XML (display only)`.
+
+This prevents raw infoblock content, including NPC thoughts, from leaking into visible narration when other extensions (such as ExtBlocks or image generators) re-render messages. It is not limited to image generation. The rule hides complete `<mom_infoblock>…</mom_infoblock>` blocks from the displayed message only; it does not delete the original XML, change the model's context, or remove images. NPC thoughts remain available inside the dashboard.
+
+- No manual Regex import is required. An existing equivalent rule is reused rather than duplicated.
+- Keep SillyTavern's built-in Regex extension enabled if you need this compatibility fix.
+- If you do not experience XML leaks or the rule conflicts with your setup, uncheck **Hide raw XML from messages** in Mom Infoblock's settings (RU: **Скрывать сырой XML из сообщений**). This disables the automatically managed rule. The separate **Hide leaked NPC thoughts from visible text** option remains available.
+- Use the Mom Infoblock setting rather than manually disabling the managed rule in Regex: Mom Infoblock synchronizes the rule with its settings on startup and during use.
 ---
 
 ## 🧩 XML Structure & Fields
@@ -139,7 +150,7 @@ In short:
 
 ## 🔒 Privacy & Security
 
-- **100% Local & Offline:** All state data, notes, and settings are stored strictly in your browser's `localStorage` (with full JSON Export / Import support).
+- **100% Local & Offline:** Infoblock state data, notes, and its own settings are stored in your browser's `localStorage` (with full JSON Export / Import support). The automatically managed compatibility rule is stored separately in SillyTavern's own Regex settings.
 - **Zero External Requests:** The extension makes **no** external network calls, loads no remote scripts or trackers, and never accesses API keys or connection secrets. All textures and icons are embedded directly as inline SVGs.
 
 ---
