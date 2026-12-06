@@ -3336,6 +3336,58 @@ function GetElementTextWithBreaks(element) {
     return String(clone.textContent || "");
 }
 
+// Recover leaked XML text even if XML parsing failed, or if the formatter
+// split one NPC thought into several paragraphs. Never modify chat storage.
+function RemoveLeakedInfoblockParagraphs(messageTextEl, message) {
+    if (!messageTextEl || !message || !gHideThoughtLeaks) return;
+
+    const raw = String(message.mes || "");
+    const xmlBlocks = raw.match(/<mom_infoblock\b[^>]*>[\s\S]*?<\/mom_infoblock\s*>/gi) || [];
+    if (!xmlBlocks.length) return;
+
+    const normalize = value => String(value ?? "")
+        .normalize("NFKC")
+        .replace(/[\u200B-\u200D\uFEFF]/g, "")
+        .replace(/[*_~`]/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+
+    const withoutXml = value => String(value || "")
+        .replace(/<mom_infoblock\b[^>]*>[\s\S]*?<\/mom_infoblock\s*>/gi, "");
+
+    const variants = value => {
+        const html = new DOMParser().parseFromString(String(value || ""), "text/html");
+        html.body.querySelectorAll("br").forEach(br => br.replaceWith("\n"));
+        return [normalize(value), normalize(html.body.textContent)];
+    };
+
+    const thoughtSources = xmlBlocks.flatMap(xml => {
+        const thk = xml.match(/<thk\b[^>]*>[\s\S]*?<\/thk\s*>/gi) || [];
+        // Raw XML hiding also covers leaked payload from malformed/nonstandard
+        // thought markup, but do not override the raw-XML visibility preference.
+        return (gHideRaw ? [xml, ...thk] : thk).flatMap(variants);
+    });
+
+    if (!thoughtSources.length) return;
+    const display = String(message.extra?.display_text || "");
+    const external = display.startsWith(raw) ? display.slice(raw.length) : withoutXml(display);
+    const protectedSources = [...variants(withoutXml(raw)), ...variants(external)];
+
+    const excluded = ".mib-board-host, .mib-board, .iig-img-wrap, .iig-img-actions, .iig-loading-placeholder, .iig-error-placeholder, pre, code, button, a";
+    const media = "img, video, audio, canvas, svg, picture, iframe, input, button, a, .iig-img-wrap, .iig-img-actions, .iig-loading-placeholder, .iig-error-placeholder";
+
+    for (const paragraph of messageTextEl.querySelectorAll("p")) {
+        if (paragraph.closest(excluded) || paragraph.querySelector(media)) continue;
+        const text = normalize(GetElementTextWithBreaks(paragraph));
+        // A sufficiently distinctive complete paragraph must occur in the
+        // hidden source, and must not occur in the visible source.
+        if (text.length < 12 || !thoughtSources.some(source => source.includes(text))) continue;
+        if (protectedSources.some(source => source.includes(text))) continue;
+        paragraph.remove();
+    }
+}
+
 function RemoveTrailingInfoblockPayload(messageTextEl, parsed, message = null) {
     if (!messageTextEl || !parsed) return;
 
@@ -3448,6 +3500,7 @@ function RenderBoardIntoMessage(mesTextEl, state, parsed, message = null) {
     RemoveRawXmlFromText(mesTextEl);
     CleanupRawXmlDom(mesTextEl);
     RemoveTrailingInfoblockPayload(mesTextEl, parsed, message);
+    RemoveLeakedInfoblockParagraphs(mesTextEl, message);
     CleanupEmptyMessageNodes(mesTextEl);
 
     if (!ShouldRenderInline()) {
@@ -3540,6 +3593,8 @@ function ReprocessChat() {
 
         const mesTextEl = node.querySelector(".mes_text");
         if (!mesTextEl) return;
+
+        RemoveLeakedInfoblockParagraphs(mesTextEl, msg);
 
         const parsed = ParseMomInfoblock(msg.mes || "");
 
