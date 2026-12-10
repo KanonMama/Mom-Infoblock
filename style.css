@@ -1,6 +1,6 @@
 /* =========================================================
-   MOM INFOBLOCK — MASTER STYLESHEET (v2.1 KANON EDITION)
-   Clean architecture, 34 Themes, 22 Bar Styles, Corner System
+   MOM INFOBLOCK — MASTER STYLESHEET (v2.3)
+   37 Themes, 22 Bar Styles, Corner System
    ========================================================= */
 
 :root {
@@ -50,6 +50,36 @@
 :root[data-mib-font-size="large"]  { --mib-font-scale: 1.12; }
 :root[data-mib-font-size="xlarge"] { --mib-font-scale: 1.24; }
 
+/* Surfaces and chips that follow the theme they are used in */
+:root {
+    --mib-dock-w: min(410px, 36vw);
+
+    --mib-popover-bg: rgba(5, 8, 14, 0.86);
+    --mib-field-bg: rgba(0, 0, 0, 0.32);
+    --mib-code-bg: rgba(0, 0, 0, 0.45);
+    --mib-good-soft: color-mix(in srgb, var(--mib-good) 11%, rgba(0, 0, 0, 0.25));
+    --mib-bad-soft: color-mix(in srgb, var(--mib-bad) 11%, rgba(0, 0, 0, 0.25));
+    --mib-spark-a: #5ee6a0;
+    --mib-spark-tr: #6bc5ff;
+    --mib-spark-l: #c68aff;
+
+    --mib-pres-focus: #c2daff;
+    --mib-pres-focus-bg: rgba(110, 175, 255, 0.14);
+    --mib-pres-focus-line: rgba(110, 175, 255, 0.32);
+    --mib-pres-near: #f7d7a3;
+    --mib-pres-near-bg: rgba(235, 185, 110, 0.14);
+    --mib-pres-near-line: rgba(235, 185, 110, 0.3);
+    --mib-pres-watch: #dac7ff;
+    --mib-pres-watch-bg: rgba(185, 145, 255, 0.14);
+    --mib-pres-watch-line: rgba(185, 145, 255, 0.3);
+    --mib-pres-bg-chip: #b8c6e0;
+    --mib-pres-bg-bg: rgba(140, 160, 190, 0.12);
+    --mib-pres-bg-line: rgba(140, 160, 190, 0.24);
+    --mib-pres-left: #f7abb9;
+    --mib-pres-left-bg: rgba(235, 105, 125, 0.13);
+    --mib-pres-left-line: rgba(235, 105, 125, 0.28);
+}
+
 /* =========================================================
    EXTENSION SETTINGS DRAWER (SillyTavern Menu)
    ========================================================= */
@@ -69,7 +99,9 @@
 }
 
 .mib-settings select {
-    min-width: 180px;
+    flex: 0 1 auto;
+    min-width: 150px;
+    max-width: 100%;
     border-radius: 8px;
 }
 
@@ -80,26 +112,37 @@
     margin: 10px 0 8px;
 }
 
+/* Buttons share the row when they fit and take a full line each otherwise */
+.mib-button-row .menu_button {
+    flex: 1 1 auto;
+    min-width: max-content;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.mib-setting-row .menu_button {
+    white-space: nowrap;
+}
+
 .mib-status {
     font-size: 12px;
-    color: #99a3b8;
-    margin: 10px 0 6px;
+    margin: 8px 0 6px;
     font-weight: 600;
 }
 
 .mib-state-display {
-    font-size: 11px;
-    color: #8892a6;
+    font-size: 12px;
+    color: var(--SmartThemeEmColor, #8892a6);
     margin-bottom: 10px;
     padding: 8px 10px;
     border-radius: 8px;
-    background: rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--SmartThemeBodyColor, #ffffff) 5%, transparent);
+    border: 1px solid var(--SmartThemeBorderColor, rgba(128, 128, 128, 0.3));
 }
 
 .mib-state-summary {
     margin-top: 4px;
-    color: #b0bbd0;
+    color: var(--SmartThemeBodyColor, #b0bbd0);
     line-height: 1.45;
 }
 
@@ -114,6 +157,7 @@
     font-size: 11px;
     padding: 4px 9px;
     border-radius: 6px;
+    white-space: nowrap;
 }
 
 .mib-custom-css-block {
@@ -126,9 +170,9 @@
     resize: vertical;
     box-sizing: border-box;
     border-radius: 10px;
-    border: 1px solid rgba(140, 165, 220, 0.22);
-    background: rgba(0, 0, 0, 0.28);
-    color: inherit;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(140, 165, 220, 0.22));
+    background: color-mix(in srgb, var(--SmartThemeBodyColor, #000000) 7%, transparent);
+    color: var(--SmartThemeBodyColor, inherit);
     padding: 10px 12px;
     font-family: var(--mib-font-mono);
     font-size: 12px;
@@ -212,6 +256,8 @@
     position: relative;
     overflow: hidden;
     isolation: isolate;
+    /* Lets the rules at the end of the file adapt to the board's own width. */
+    container-type: inline-size;
     transition: border-color 0.2s ease, box-shadow 0.2s ease, border-radius 0.18s ease;
 }
 
@@ -260,7 +306,7 @@
 
 .mib-subtitle {
     color: var(--mib-accent);
-    font-size: calc(10px * var(--mib-font-scale));
+    font-size: calc(11px * var(--mib-font-scale));
     letter-spacing: 1.4px;
     margin-top: 3px;
     opacity: 0.88;
@@ -399,7 +445,7 @@
     height: 15px;
     padding: 0 5px;
     border-radius: 999px;
-    font-size: 9.5px;
+    font-size: 10.5px;
     font-weight: 800;
     color: var(--mib-text);
     background: color-mix(in srgb, var(--mib-accent) 26%, rgba(0, 0, 0, 0.3));
@@ -495,7 +541,7 @@
 
 .mib-section-title {
     color: var(--mib-accent);
-    font-size: calc(10px * var(--mib-font-scale));
+    font-size: calc(11px * var(--mib-font-scale));
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 1.8px;
@@ -642,7 +688,7 @@
         linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent),
         color-mix(in srgb, var(--mib-accent) 11%, rgba(0, 0, 0, 0.22));
     border: 1px solid color-mix(in srgb, var(--mib-accent) 26%, transparent);
-    font-size: calc(10px * var(--mib-font-scale));
+    font-size: calc(11px * var(--mib-font-scale));
     font-weight: 600;
     line-height: 1.25;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -664,7 +710,7 @@
     gap: 4px;
     border-radius: 999px;
     padding: 3px 9px;
-    font-size: calc(10px * var(--mib-font-scale));
+    font-size: calc(11px * var(--mib-font-scale));
     font-weight: 700;
     letter-spacing: 0.25px;
     border: 1px solid transparent;
@@ -672,35 +718,37 @@
     transition: border-radius 0.18s ease;
 }
 
+/* Each presence has its own hue; the colours come from the theme variables
+   so that light themes can darken the text. */
 .mib-presence-focus {
-    background: rgba(110, 175, 255, 0.14);
-    color: #c2daff;
-    border-color: rgba(110, 175, 255, 0.32);
-    box-shadow: 0 0 10px rgba(110, 175, 255, 0.12);
+    background: var(--mib-pres-focus-bg);
+    color: var(--mib-pres-focus);
+    border-color: var(--mib-pres-focus-line);
+    box-shadow: 0 0 10px var(--mib-pres-focus-bg);
 }
 
 .mib-presence-near {
-    background: rgba(235, 185, 110, 0.14);
-    color: #f7d7a3;
-    border-color: rgba(235, 185, 110, 0.30);
+    background: var(--mib-pres-near-bg);
+    color: var(--mib-pres-near);
+    border-color: var(--mib-pres-near-line);
 }
 
 .mib-presence-watch {
-    background: rgba(185, 145, 255, 0.14);
-    color: #dac7ff;
-    border-color: rgba(185, 145, 255, 0.30);
+    background: var(--mib-pres-watch-bg);
+    color: var(--mib-pres-watch);
+    border-color: var(--mib-pres-watch-line);
 }
 
 .mib-presence-background {
-    background: rgba(140, 160, 190, 0.12);
-    color: #b8c6e0;
-    border-color: rgba(140, 160, 190, 0.24);
+    background: var(--mib-pres-bg-bg);
+    color: var(--mib-pres-bg-chip);
+    border-color: var(--mib-pres-bg-line);
 }
 
 .mib-presence-left {
-    background: rgba(235, 105, 125, 0.13);
-    color: #f7abb9;
-    border-color: rgba(235, 105, 125, 0.28);
+    background: var(--mib-pres-left-bg);
+    color: var(--mib-pres-left);
+    border-color: var(--mib-pres-left-line);
 }
 
 /* =========================================================
@@ -745,7 +793,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 4px 10px;
+    /* Narrow boards (dock, phone) put the numbers under the name. */
+    flex-wrap: wrap;
     text-align: left;
     transition: background 0.15s ease;
 }
@@ -759,15 +809,20 @@
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
+    flex: 1 1 auto;
     min-width: 0;
 }
 
+/* The name stays on one line; the status chip below it may wrap */
 .mib-rel-name {
     font-size: calc(13px * var(--mib-font-scale));
     font-weight: 800;
     color: var(--mib-text);
     min-width: 0;
-    overflow-wrap: anywhere;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .mib-rel-mini {
@@ -777,6 +832,7 @@
     flex-wrap: wrap;
     justify-content: flex-end;
     flex-shrink: 0;
+    margin-left: auto;
 }
 
 .mib-mini-stat {
@@ -788,7 +844,7 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-size: calc(10px * var(--mib-font-scale));
+    font-size: calc(11px * var(--mib-font-scale));
     line-height: 1;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     transition: border-radius 0.18s ease, box-shadow 0.2s ease;
@@ -806,7 +862,7 @@
 }
 
 .mib-mini-delta {
-    font-size: 9px;
+    font-size: 10px;
     font-weight: 800;
 }
 
@@ -814,7 +870,7 @@
     color: var(--mib-good);
     background:
         radial-gradient(circle at top left, rgba(255, 255, 255, 0.08), transparent 55%),
-        color-mix(in srgb, var(--mib-good) 11%, rgba(0, 0, 0, 0.25));
+        var(--mib-good-soft);
     border-color: color-mix(in srgb, var(--mib-good) 28%, transparent);
 }
 
@@ -822,7 +878,7 @@
     color: var(--mib-bad);
     background:
         radial-gradient(circle at top left, rgba(255, 255, 255, 0.08), transparent 55%),
-        color-mix(in srgb, var(--mib-bad) 11%, rgba(0, 0, 0, 0.25));
+        var(--mib-bad-soft);
     border-color: color-mix(in srgb, var(--mib-bad) 28%, transparent);
 }
 
@@ -842,7 +898,7 @@
 }
 
 .mib-delta-big .mib-mini-delta {
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 900;
     text-shadow: 0 0 6px currentColor;
 }
@@ -925,7 +981,7 @@
 
 .mib-meter-top span:last-child {
     font-family: var(--mib-font-mono);
-    font-size: calc(10.5px * var(--mib-font-scale));
+    font-size: calc(11px * var(--mib-font-scale));
     color: var(--mib-text);
     opacity: 0.9;
 }
@@ -1059,13 +1115,14 @@
     overflow-wrap: anywhere;
 }
 
+/* Faint until the pointer is on the list, so the buttons can still be found */
 .mib-chronicle-del {
     appearance: none;
     position: absolute;
     right: 0;
-    top: 1px;
-    width: 19px;
-    height: 19px;
+    top: 0;
+    width: 20px;
+    height: 20px;
     border-radius: 6px;
     border: 1px solid transparent;
     background: transparent;
@@ -1076,12 +1133,13 @@
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    opacity: 0;
+    opacity: 0.6;
     transition: all 0.15s ease;
     padding: 0;
 }
 
-.mib-chronicle-item:hover .mib-chronicle-del {
+.mib-chronicle-item:hover .mib-chronicle-del,
+.mib-chronicle-del:focus-visible {
     opacity: 1;
     border-color: var(--mib-soft-border);
     background: rgba(255, 255, 255, 0.04);
@@ -1091,6 +1149,12 @@
     color: var(--mib-bad) !important;
     border-color: color-mix(in srgb, var(--mib-bad) 45%, transparent) !important;
     background: color-mix(in srgb, var(--mib-bad) 14%, transparent) !important;
+}
+
+.mib-chronicle-done:hover {
+    color: var(--mib-good) !important;
+    border-color: color-mix(in srgb, var(--mib-good) 45%, transparent) !important;
+    background: color-mix(in srgb, var(--mib-good) 14%, transparent) !important;
 }
 
 .mib-chronicle-add-row {
@@ -1108,7 +1172,7 @@
     padding: 4px 10px;
     border-radius: 8px;
     border: 1px solid var(--mib-soft-border);
-    background: rgba(0, 0, 0, 0.26);
+    background: var(--mib-field-bg);
     color: var(--mib-text);
     font: inherit;
     font-size: calc(11.5px * var(--mib-font-scale));
@@ -1155,7 +1219,7 @@
     resize: vertical;
     border-radius: 10px;
     border: 1px solid var(--mib-soft-border);
-    background: rgba(0, 0, 0, 0.28);
+    background: var(--mib-field-bg);
     color: var(--mib-text);
     padding: 10px 12px;
     font: inherit;
@@ -1251,7 +1315,7 @@
 .mib-compact-location {
     margin-top: 9px;
     color: var(--mib-muted);
-    font-size: calc(10.5px * var(--mib-font-scale));
+    font-size: calc(11px * var(--mib-font-scale));
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1270,7 +1334,7 @@
     border: 1px solid var(--mib-border);
     background:
         radial-gradient(circle at top left, rgba(255, 255, 255, 0.05), transparent 48%),
-        rgba(5, 8, 14, 0.72);
+        var(--mib-popover-bg);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     color: var(--mib-text);
@@ -1294,7 +1358,7 @@
     justify-content: space-between;
     gap: 10px;
     color: var(--mib-muted);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
 }
 
@@ -1321,10 +1385,10 @@
     max-width: 100%;
     border-radius: 8px;
     border: 1px solid var(--mib-soft-border);
-    background: rgba(0, 0, 0, 0.42);
+    background: var(--mib-field-bg);
     color: var(--mib-text);
     padding: 5px 9px;
-    font-size: 11px;
+    font-size: 12px;
     outline: none;
 }
 
@@ -1361,7 +1425,7 @@
 
 .mib-theme-preview-label {
     color: var(--mib-muted);
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.35;
 }
 
@@ -1383,7 +1447,7 @@
 
 .mib-dossier-kicker {
     color: var(--mib-accent);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 900;
     letter-spacing: 1.8px;
     text-transform: uppercase;
@@ -1404,7 +1468,7 @@
     background: rgba(255, 255, 255, 0.05);
     color: var(--mib-muted);
     padding: 5px 10px;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -1441,11 +1505,11 @@
     resize: vertical;
     border-radius: 10px;
     border: 1px solid var(--mib-soft-border);
-    background: rgba(0, 0, 0, 0.45);
+    background: var(--mib-code-bg);
     color: var(--mib-text);
     padding: 10px 11px;
     font-family: var(--mib-font-mono);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.45;
     white-space: pre;
     transition: border-radius 0.18s ease;
@@ -1459,7 +1523,7 @@
 .mib-xml-status {
     margin-top: 7px;
     color: var(--mib-muted);
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .mib-xml-status-error {
@@ -1617,7 +1681,7 @@
     position: fixed;
     top: 72px;
     bottom: 18px;
-    width: min(430px, calc(100vw - 52px));
+    width: min(var(--mib-dock-w), calc(100vw - 52px));
     z-index: 2999;
     transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     color: var(--mib-text);
@@ -1640,13 +1704,12 @@
         0 0 0 1px rgba(255, 255, 255, 0.04);
 }
 
+/* The panel is flush with the screen edge; its corners follow the corner system */
 .mib-dock-right .mib-dock-panel {
-    border-radius: var(--mib-radius-lg) 0 0 var(--mib-radius-lg);
     border-right: 0;
 }
 
 .mib-dock-left .mib-dock-panel {
-    border-radius: 0 var(--mib-radius-lg) var(--mib-radius-lg) 0;
     border-left: 0;
 }
 
@@ -1676,14 +1739,14 @@
     left: 0;
     transform: translateX(-100%);
     border-right: 0;
-    border-radius: 10px 0 0 10px;
+    border-radius: var(--mib-r-btn) 0 0 var(--mib-r-btn);
 }
 
 .mib-dock-left .mib-dock-handle {
     right: 0;
     transform: translateX(100%);
     border-left: 0;
-    border-radius: 0 10px 10px 0;
+    border-radius: 0 var(--mib-r-btn) var(--mib-r-btn) 0;
 }
 
 .mib-dock-handle:hover {
@@ -1753,42 +1816,62 @@
 .mib-bars-kanon .mib-bar-fill.mib-bar-trust-neg     { color: #ff8a47 !important; }
 .mib-bars-kanon .mib-bar-fill.mib-bar-love-neg      { color: #e02868 !important; }
 
-/* 1. CLASSIC */
+/* 1. CLASSIC: a solid bar with a glossy top and a bright end cap */
 .mib-bars-classic .mib-bar {
-    height: 8px;
-    background: rgba(8, 12, 22, 0.42);
-    border-radius: 999px;
+    height: 10px;
+    background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.05)),
+        rgba(8, 12, 22, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
 }
 
 .mib-bars-classic .mib-bar-fill {
     border-radius: 999px;
+    background: linear-gradient(90deg, color-mix(in srgb, currentColor 35%, #06101c) 0%, currentColor 70%, color-mix(in srgb, currentColor 70%, #fff) 100%);
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.25),
-        0 0 8px color-mix(in srgb, currentColor 36%, transparent);
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+        0 0 10px color-mix(in srgb, currentColor 45%, transparent);
 }
 
-/* 2. DEEP NEON */
+.mib-bars-classic .mib-bar-fill::after {
+    content: "";
+    position: absolute;
+    right: 2px;
+    top: 2px;
+    bottom: 2px;
+    width: 3px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 6px #fff;
+}
+
+/* 2. DEEP NEON: a thick bar with depth and a light at its end */
 .mib-bars-deep .mib-bar {
-    height: 8px;
+    height: 12px;
     background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(0, 0, 0, 0.2)),
-        rgba(6, 9, 16, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+        linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(255, 255, 255, 0.03)),
+        rgba(6, 9, 16, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
     overflow: visible;
 }
 
 .mib-bars-deep .mib-bar-fill {
     border-radius: 999px;
+    background: linear-gradient(180deg, color-mix(in srgb, currentColor 70%, #fff) 0%, currentColor 45%, color-mix(in srgb, currentColor 60%, #000) 100%);
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 0 12px currentColor;
+        0 0 14px color-mix(in srgb, currentColor 70%, transparent),
+        0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 .mib-bars-deep .mib-bar-fill::before {
     content: "";
     position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent 65%);
+    inset: 1px 2px auto 2px;
+    height: 38%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
     border-radius: inherit;
     pointer-events: none;
 }
@@ -1799,8 +1882,8 @@
     right: 0;
     top: 50%;
     transform: translate(35%, -50%);
-    width: 9px;
-    height: 9px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     background: #fff;
     box-shadow:
@@ -1810,45 +1893,66 @@
     pointer-events: none;
 }
 
-/* 3. GLASS NEEDLE */
+/* 3. GLASS NEEDLE: a glass tube with a thin bright needle inside */
 .mib-bars-glass .mib-bar {
-    height: 7px;
+    height: 12px;
     background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.01)),
-        rgba(10, 15, 26, 0.32);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 999px;
+        linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03) 48%, rgba(255, 255, 255, 0.08)),
+        rgba(10, 15, 26, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.18),
+        inset 0 -1px 3px rgba(0, 0, 0, 0.35);
 }
 
 .mib-bars-glass .mib-bar-fill {
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    height: auto;
     border-radius: 999px;
-    opacity: 0.9;
+    background: linear-gradient(90deg, color-mix(in srgb, currentColor 45%, transparent), currentColor);
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.38),
-        0 0 9px currentColor;
+        0 0 6px currentColor,
+        inset 0 0 2px #fff;
 }
 
 .mib-bars-glass .mib-bar-fill::before {
     content: "";
     position: absolute;
     inset: 1px 2px auto 2px;
-    height: 45%;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.05));
+    height: 40%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
     border-radius: inherit;
     pointer-events: none;
 }
 
-/* 4. SOFT MATTE */
+/* 4. SOFT MATTE: a thick pastel bar without a gloss */
 .mib-bars-soft .mib-bar {
-    height: 7px;
-    background: rgba(12, 16, 26, 0.34);
-    border: 1px solid rgba(255, 255, 255, 0.04);
+    height: 14px;
+    background: rgba(127, 127, 127, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: none;
 }
 
 .mib-bars-soft .mib-bar-fill {
     border-radius: 999px;
-    filter: saturate(0.75) brightness(0.95);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    background: color-mix(in srgb, currentColor 70%, #cfd8e3);
+    filter: saturate(0.7) brightness(1.02);
+    box-shadow: 0 0 10px color-mix(in srgb, currentColor 35%, transparent);
+}
+
+/* A lighter middle gives the bar its volume */
+.mib-bars-soft .mib-bar-fill::before {
+    content: "";
+    position: absolute;
+    inset: 3px 3px auto 3px;
+    height: 38%;
+    border-radius: inherit;
+    background: rgba(255, 255, 255, 0.22);
+    filter: blur(1px);
+    pointer-events: none;
 }
 
 /* 5. PIXEL BLOCKS */
@@ -2185,30 +2289,45 @@
     pointer-events: none;
 }
 
-/* 16. SIGIL BANDS */
+/* 16. SIGIL BANDS: an engraved band with bright rune marks and a diamond at the end */
 .mib-bars-sigil .mib-bar {
-    height: 9px;
+    height: 12px;
     background:
-        linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 12px 100%,
-        rgba(10, 14, 24, 0.42);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0 5px, rgba(255, 255, 255, 0.14) 5px 6px),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.04)),
+        rgba(10, 14, 24, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
+    overflow: visible;
 }
 
 .mib-bars-sigil .mib-bar-fill {
-    border-radius: 999px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, color-mix(in srgb, currentColor 65%, #000), color-mix(in srgb, currentColor 45%, #000));
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.28),
-        0 0 9px currentColor;
+        inset 0 0 0 1px color-mix(in srgb, currentColor 60%, transparent),
+        0 0 8px color-mix(in srgb, currentColor 50%, transparent);
 }
 
 .mib-bars-sigil .mib-bar-fill::before {
     content: "";
     position: absolute;
     inset: 0;
-    background:
-        linear-gradient(90deg, rgba(255, 255, 255, 0.24) 1px, transparent 1px) 0 0 / 12px 100%,
-        linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent 55%);
+    background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0) 0 5px, rgba(255, 255, 255, 0.5) 5px 6px);
     border-radius: inherit;
+    pointer-events: none;
+}
+
+.mib-bars-sigil .mib-bar-fill::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    transform: translate(50%, -50%) rotate(45deg);
+    background: currentColor;
+    box-shadow: 0 0 6px currentColor;
     pointer-events: none;
 }
 
@@ -2389,8 +2508,7 @@
 }
 
 .mib-theme-kanon.mib-board,
-#mib_floating_host.mib-theme-kanon .mib-floating-shell,
-#mib_dock_host.mib-theme-kanon .mib-dock-panel {
+.mib-theme-kanon :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell) {
     background:
         /* Lighthouse beam from top-right */
         conic-gradient(from 242deg at 92% 10%, transparent 0deg, rgba(92, 225, 255, 0.14) 18deg, rgba(46, 123, 255, 0.05) 36deg, transparent 50deg),
@@ -2406,9 +2524,8 @@
 }
 
 /* CRT scanline & fine static on Kanon.exe */
-.mib-theme-kanon.mib-board::before,
-#mib_floating_host.mib-theme-kanon .mib-floating-shell::before,
-#mib_dock_host.mib-theme-kanon .mib-dock-panel::before {
+.mib-theme-kanon.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::before,
+.mib-theme-kanon :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -2429,9 +2546,8 @@
 }
 
 /* Pixel Eldritch Tentacle + Blue Poppies in Corner */
-.mib-theme-kanon.mib-board::after,
-#mib_floating_host.mib-theme-kanon .mib-floating-shell::after,
-#mib_dock_host.mib-theme-kanon .mib-dock-panel::after {
+.mib-theme-kanon.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::after,
+.mib-theme-kanon :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::after {
     content: "";
     position: absolute;
     right: -6px;
@@ -2518,7 +2634,7 @@
     content: "KEEPER LOG // ";
     color: #5ce1ff;
     font-weight: 800;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.8px;
 }
 
@@ -2538,9 +2654,8 @@
     --mib-bad: #ff9b4a;
 }
 
-.mib-theme-terminal.mib-board::before,
-#mib_floating_host.mib-theme-terminal .mib-floating-shell::before,
-#mib_dock_host.mib-theme-terminal .mib-dock-panel::before {
+.mib-theme-terminal.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::before,
+.mib-theme-terminal :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -2597,9 +2712,8 @@
     --mib-bad: #ff5e6c;
 }
 
-.mib-theme-systemlog.mib-board::before,
-#mib_floating_host.mib-theme-systemlog .mib-floating-shell::before,
-#mib_dock_host.mib-theme-systemlog .mib-dock-panel::before {
+.mib-theme-systemlog.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::before,
+.mib-theme-systemlog :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -2649,9 +2763,8 @@
     --mib-bad: #d65f4f;
 }
 
-.mib-theme-casefile.mib-board::before,
-#mib_floating_host.mib-theme-casefile .mib-floating-shell::before,
-#mib_dock_host.mib-theme-casefile .mib-dock-panel::before {
+.mib-theme-casefile.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::before,
+.mib-theme-casefile :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -2678,7 +2791,7 @@
     justify-content: center;
     width: 88px;
     height: 24px;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 900;
     letter-spacing: 1.2px;
     color: #151412;
@@ -2717,7 +2830,7 @@
     content: "NOTE: ";
     font-weight: 800;
     font-style: normal;
-    font-size: 8.5px;
+    font-size: 9.5px;
     opacity: 0.8;
 }
 
@@ -2755,9 +2868,8 @@
     --mib-bad: #eb5b68;
 }
 
-.mib-theme-bloodmoon.mib-board::before,
-#mib_floating_host.mib-theme-bloodmoon .mib-floating-shell::before,
-#mib_dock_host.mib-theme-bloodmoon .mib-dock-panel::before {
+.mib-theme-bloodmoon.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::before,
+.mib-theme-bloodmoon :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -2862,9 +2974,8 @@
     --mib-bad: #d9876f;
 }
 
-.mib-theme-lockdown.mib-board::before,
-#mib_floating_host.mib-theme-lockdown .mib-floating-shell::before,
-#mib_dock_host.mib-theme-lockdown .mib-dock-panel::before {
+.mib-theme-lockdown.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::before,
+.mib-theme-lockdown :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -2884,9 +2995,8 @@
     mix-blend-mode: screen;
 }
 
-.mib-theme-lockdown.mib-board::after,
-#mib_floating_host.mib-theme-lockdown .mib-floating-shell::after,
-#mib_dock_host.mib-theme-lockdown .mib-dock-panel::after {
+.mib-theme-lockdown.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::after,
+.mib-theme-lockdown :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::after {
     content: "";
     position: absolute;
     right: 18px;
@@ -3000,8 +3110,7 @@
 }
 
 .mib-theme-pixel.mib-board,
-#mib_floating_host.mib-theme-pixel .mib-floating-shell,
-#mib_dock_host.mib-theme-pixel .mib-dock-panel {
+.mib-theme-pixel :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell) {
     background-image:
         linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
         linear-gradient(180deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
@@ -3153,9 +3262,8 @@
     --mib-bad: #b55560;
 }
 
-.mib-theme-reliquary.mib-board::before,
-#mib_floating_host.mib-theme-reliquary .mib-floating-shell::before,
-#mib_dock_host.mib-theme-reliquary .mib-dock-panel::before {
+.mib-theme-reliquary.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::before,
+.mib-theme-reliquary :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -3167,9 +3275,8 @@
     background-size: 180px 180px;
 }
 
-.mib-theme-reliquary.mib-board::after,
-#mib_floating_host.mib-theme-reliquary .mib-floating-shell::after,
-#mib_dock_host.mib-theme-reliquary .mib-dock-panel::after {
+.mib-theme-reliquary.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::after,
+.mib-theme-reliquary :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::after {
     content: "";
     position: absolute;
     right: -34px;
@@ -3225,9 +3332,8 @@
     --mib-bad: #b5614d;
 }
 
-.mib-theme-aurum.mib-board::before,
-#mib_floating_host.mib-theme-aurum .mib-floating-shell::before,
-#mib_dock_host.mib-theme-aurum .mib-dock-panel::before {
+.mib-theme-aurum.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::before,
+.mib-theme-aurum :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -3239,9 +3345,8 @@
     background-size: 160px 160px;
 }
 
-.mib-theme-aurum.mib-board::after,
-#mib_floating_host.mib-theme-aurum .mib-floating-shell::after,
-#mib_dock_host.mib-theme-aurum .mib-dock-panel::after {
+.mib-theme-aurum.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::after,
+.mib-theme-aurum :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::after {
     content: "";
     position: absolute;
     right: -42px;
@@ -3297,9 +3402,8 @@
     --mib-bad: #c47670;
 }
 
-.mib-theme-silvernitrate.mib-board::before,
-#mib_floating_host.mib-theme-silvernitrate .mib-floating-shell::before,
-#mib_dock_host.mib-theme-silvernitrate .mib-dock-panel::before {
+.mib-theme-silvernitrate.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::before,
+.mib-theme-silvernitrate :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -3311,9 +3415,8 @@
     background-size: 140px 140px;
 }
 
-.mib-theme-silvernitrate.mib-board::after,
-#mib_floating_host.mib-theme-silvernitrate .mib-floating-shell::after,
-#mib_dock_host.mib-theme-silvernitrate .mib-dock-panel::after {
+.mib-theme-silvernitrate.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::after,
+.mib-theme-silvernitrate :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -3363,7 +3466,7 @@
     top: 10px;
     color: var(--mib-dim);
     font-family: var(--mib-font-mono);
-    font-size: 8px;
+    font-size: 9.5px;
     font-style: normal;
 }
 
@@ -3398,9 +3501,8 @@
     --mib-bad: #f18496;
 }
 
-.mib-theme-spiderman.mib-board::before,
-#mib_floating_host.mib-theme-spiderman .mib-floating-shell::before,
-#mib_dock_host.mib-theme-spiderman .mib-dock-panel::before {
+.mib-theme-spiderman.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::before,
+.mib-theme-spiderman :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -3411,9 +3513,8 @@
         right top / 250px 250px no-repeat;
 }
 
-.mib-theme-venom.mib-board::before,
-#mib_floating_host.mib-theme-venom .mib-floating-shell::before,
-#mib_dock_host.mib-theme-venom .mib-dock-panel::before {
+.mib-theme-venom.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::before,
+.mib-theme-venom :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -3441,8 +3542,7 @@
 }
 
 .mib-theme-disco.mib-board,
-#mib_floating_host.mib-theme-disco .mib-floating-shell,
-#mib_dock_host.mib-theme-disco .mib-dock-panel {
+.mib-theme-disco :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell) {
     background:
         radial-gradient(ellipse at 92% 8%, rgba(224, 109, 59, 0.20), transparent 42%),
         radial-gradient(ellipse at 8% 92%, rgba(127, 166, 155, 0.15), transparent 46%),
@@ -3450,9 +3550,8 @@
         linear-gradient(140deg, #161311 0%, #261f1a 52%, #0d0b09 100%);
 }
 
-.mib-theme-disco.mib-board::before,
-#mib_floating_host.mib-theme-disco .mib-floating-shell::before,
-#mib_dock_host.mib-theme-disco .mib-dock-panel::before {
+.mib-theme-disco.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::before,
+.mib-theme-disco :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -3490,7 +3589,7 @@
 .mib-theme-disco .mib-thought::before {
     content: "INLAND EMPIRE — ";
     font-family: var(--mib-font-sans);
-    font-size: 9.5px;
+    font-size: 10.5px;
     font-weight: 900;
     letter-spacing: 1.2px;
     color: var(--mib-accent-2);
@@ -3512,9 +3611,8 @@
     --mib-bad: #ff2a6d;
 }
 
-.mib-theme-vhs.mib-board::before,
-#mib_floating_host.mib-theme-vhs .mib-floating-shell::before,
-#mib_dock_host.mib-theme-vhs .mib-dock-panel::before {
+.mib-theme-vhs.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::before,
+.mib-theme-vhs :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -3585,29 +3683,51 @@
 
     --mib-text: #241e1a;
     --mib-muted: #5c5046;
-    --mib-dim: #8a7b6d;
+    --mib-dim: #6f6155;
 
     --mib-accent: #b8332a;
     --mib-accent-2: #b88928;
     --mib-good: #2d7a53;
     --mib-bad: #b8332a;
+    --mib-warn: #8c6210;
+
+    /* Dark text on light tints */
+    --mib-good-soft: rgba(45, 122, 83, 0.12);
+    --mib-bad-soft: rgba(184, 51, 42, 0.1);
+    --mib-spark-a: #2d7a53;
+    --mib-spark-tr: #2f5f8f;
+    --mib-spark-l: #8a3f7a;
+    --mib-pres-focus: #1f4e8c;
+    --mib-pres-focus-bg: rgba(110, 175, 255, 0.22);
+    --mib-pres-focus-line: rgba(70, 120, 200, 0.45);
+    --mib-pres-near: #7a4d0d;
+    --mib-pres-near-bg: rgba(235, 185, 110, 0.3);
+    --mib-pres-near-line: rgba(160, 110, 40, 0.45);
+    --mib-pres-watch: #553494;
+    --mib-pres-watch-bg: rgba(185, 145, 255, 0.2);
+    --mib-pres-watch-line: rgba(120, 85, 200, 0.4);
+    --mib-pres-bg-chip: #3f4a57;
+    --mib-pres-bg-bg: rgba(140, 160, 190, 0.22);
+    --mib-pres-bg-line: rgba(90, 105, 125, 0.4);
+    --mib-pres-left: #96243a;
+    --mib-pres-left-bg: rgba(235, 105, 125, 0.16);
+    --mib-pres-left-line: rgba(180, 60, 85, 0.4);
+
     --mib-shadow:
         0 18px 42px rgba(36, 26, 16, 0.24),
         inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
 .mib-theme-porcelain.mib-board,
-#mib_floating_host.mib-theme-porcelain .mib-floating-shell,
-#mib_dock_host.mib-theme-porcelain .mib-dock-panel {
+.mib-theme-porcelain :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell) {
     background:
         radial-gradient(circle at 88% 8%, rgba(184, 137, 40, 0.16), transparent 36%),
         radial-gradient(circle at 12% 92%, rgba(184, 51, 42, 0.09), transparent 38%),
         linear-gradient(140deg, #f2ece1 0%, #e4dac8 54%, #d6cbb6 100%);
 }
 
-.mib-theme-porcelain.mib-board::after,
-#mib_floating_host.mib-theme-porcelain .mib-floating-shell::after,
-#mib_dock_host.mib-theme-porcelain .mib-dock-panel::after {
+.mib-theme-porcelain.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::after,
+.mib-theme-porcelain :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::after {
     content: "";
     position: absolute;
     right: 0;
@@ -3698,6 +3818,38 @@
     border-color: rgba(184, 137, 40, 0.4);
 }
 
+/* Small dark-on-light elements that the base rules draw for dark themes */
+.mib-theme-porcelain .mib-presence-chip {
+    box-shadow: none;
+}
+
+.mib-theme-porcelain .mib-tab-badge {
+    color: #8c1f18;
+    background: rgba(184, 51, 42, 0.12);
+    border-color: rgba(184, 51, 42, 0.4);
+}
+
+.mib-theme-porcelain .mib-chronicle-add-btn {
+    color: #8c1f18;
+    background: rgba(255, 252, 246, 0.85);
+    border-color: rgba(184, 137, 40, 0.4);
+}
+
+.mib-theme-porcelain .mib-rel-body {
+    border-top-color: rgba(184, 137, 40, 0.22);
+    background: linear-gradient(180deg, rgba(184, 137, 40, 0.08), transparent 45%);
+}
+
+.mib-theme-porcelain .mib-tab:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.mib-theme-porcelain .mib-dossier-close,
+.mib-theme-porcelain .mib-xml-actions button {
+    color: #4a3e35;
+    background: rgba(255, 252, 246, 0.85);
+}
+
 /* 32. BIO-ABYSS (Deep Trench Bioluminescence + Rising Bubbles) */
 .mib-theme-abyss {
     --mib-bg-1: #020810;
@@ -3715,8 +3867,7 @@
 }
 
 .mib-theme-abyss.mib-board,
-#mib_floating_host.mib-theme-abyss .mib-floating-shell,
-#mib_dock_host.mib-theme-abyss .mib-dock-panel {
+.mib-theme-abyss :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell) {
     background:
         radial-gradient(circle at 85% 12%, rgba(0, 245, 212, 0.15), transparent 36%),
         radial-gradient(circle at 15% 88%, rgba(155, 93, 229, 0.16), transparent 40%),
@@ -3729,9 +3880,8 @@
 }
 
 /* Underwater Bubbles & Bioluminescent Spores Overlay */
-.mib-theme-abyss.mib-board::after,
-#mib_floating_host.mib-theme-abyss .mib-floating-shell::after,
-#mib_dock_host.mib-theme-abyss .mib-dock-panel::after {
+.mib-theme-abyss.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::after,
+.mib-theme-abyss :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -3772,17 +3922,15 @@
 }
 
 .mib-theme-tarot.mib-board,
-#mib_floating_host.mib-theme-tarot .mib-floating-shell,
-#mib_dock_host.mib-theme-tarot .mib-dock-panel {
+.mib-theme-tarot :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell) {
     box-shadow:
         0 20px 48px rgba(0, 0, 0, 0.75),
         inset 0 0 0 3px #0d0b12,
         inset 0 0 0 4px rgba(217, 180, 100, 0.32);
 }
 
-.mib-theme-tarot.mib-board::after,
-#mib_floating_host.mib-theme-tarot .mib-floating-shell::after,
-#mib_dock_host.mib-theme-tarot .mib-dock-panel::after {
+.mib-theme-tarot.mib-board:not(:where(#mib_floating_host .mib-board:not(.mib-thumb)), :where(#mib_dock_host .mib-board:not(.mib-thumb)))::after,
+.mib-theme-tarot :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell)::after {
     content: "";
     position: absolute;
     right: -36px;
@@ -3825,46 +3973,98 @@
 }
 
 
-/* 34. TAVERN NATIVE (Adaptive SillyTavern Theme Integration) */
+/* 34. TAVERN NATIVE (follows the SillyTavern theme) */
 .mib-theme-tavern {
     --mib-font-sans: var(--mainFontFamily, "Inter", -apple-system, BlinkMacSystemFont, sans-serif);
     --mib-font-mono: var(--monoFontFamily, ui-monospace, SFMono-Regular, monospace);
 
-    --mib-bg-1: color-mix(in srgb, var(--SmartThemeBlurTintColor, #16181e) 92%, #000000);
-    --mib-bg-2: color-mix(in srgb, var(--SmartThemeChatTintColor, #20232b) 88%, var(--SmartThemeQuoteColor, #888888) 12%);
-    --mib-bg-3: color-mix(in srgb, var(--SmartThemeBlurTintColor, #121318) 96%, #000000);
+    /* Only the theme's own tints: nothing is mixed towards black or white, so
+       the board reads the same way on light and dark SillyTavern themes. */
+    --mib-bg-1: color-mix(in srgb, var(--SmartThemeBlurTintColor, #16181e) 94%, var(--SmartThemeQuoteColor, #8fb4ff));
+    --mib-bg-2: color-mix(in srgb, var(--SmartThemeBlurTintColor, #16181e) 88%, var(--SmartThemeQuoteColor, #888888) 12%);
+    --mib-bg-3: color-mix(in srgb, var(--SmartThemeBlurTintColor, #121318) 90%, var(--SmartThemeEmColor, #888888) 10%);
 
-    --mib-surface: color-mix(in srgb, var(--SmartThemeChatTintColor, rgba(255, 255, 255, 0.04)) 65%, transparent);
-    --mib-surface-deep: color-mix(in srgb, var(--SmartThemeBlurTintColor, rgba(0, 0, 0, 0.45)) 80%, #000000 20%);
+    --mib-surface: color-mix(in srgb, var(--SmartThemeChatTintColor, transparent) 55%, transparent);
+    --mib-surface-deep: color-mix(in srgb, var(--SmartThemeBlurTintColor, transparent) 82%, transparent);
 
-    --mib-border: var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.22));
-    --mib-soft-border: color-mix(in srgb, var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.15)) 65%, transparent);
+    --mib-border: var(--SmartThemeBorderColor, rgba(128, 128, 128, 0.35));
+    --mib-soft-border: color-mix(in srgb, var(--SmartThemeBorderColor, rgba(128, 128, 128, 0.25)) 65%, transparent);
+    --mib-highlight: color-mix(in srgb, var(--SmartThemeBodyColor, #ffffff) 7%, transparent);
 
     --mib-text: var(--SmartThemeBodyColor, #e6e8ef);
     --mib-muted: var(--SmartThemeEmColor, #a6adbb);
-    --mib-dim: color-mix(in srgb, var(--SmartThemeEmColor, #8890a0) 68%, transparent);
+    --mib-dim: color-mix(in srgb, var(--SmartThemeEmColor, #8890a0) 55%, var(--SmartThemeBodyColor, #ffffff));
 
     --mib-accent: var(--SmartThemeQuoteColor, #8fb4ff);
     --mib-accent-2: var(--SmartThemeEmColor, #c09cff);
+    /* Status colours lean towards the text colour, which keeps them readable
+       on whatever background the theme has. */
+    --mib-good: color-mix(in srgb, #2f9e6a 72%, var(--SmartThemeBodyColor, #ffffff));
+    --mib-bad: color-mix(in srgb, #d9476a 78%, var(--SmartThemeBodyColor, #ffffff));
+    --mib-warn: color-mix(in srgb, #c98a2b 78%, var(--SmartThemeBodyColor, #ffffff));
 
-    --mib-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    --mib-popover-bg: color-mix(in srgb, var(--SmartThemeBlurTintColor, #16181e) 94%, transparent);
+    --mib-field-bg: color-mix(in srgb, var(--SmartThemeChatTintColor, transparent) 70%, transparent);
+    --mib-code-bg: color-mix(in srgb, var(--SmartThemeChatTintColor, transparent) 55%, transparent);
+    --mib-good-soft: color-mix(in srgb, var(--mib-good) 14%, transparent);
+    --mib-bad-soft: color-mix(in srgb, var(--mib-bad) 14%, transparent);
+
+    --mib-pres-focus: color-mix(in srgb, var(--SmartThemeQuoteColor, #8fb4ff) 62%, var(--mib-text));
+    --mib-pres-focus-bg: color-mix(in srgb, var(--SmartThemeQuoteColor, #8fb4ff) 16%, transparent);
+    --mib-pres-near: color-mix(in srgb, #3fae7a 55%, var(--mib-text));
+    --mib-pres-near-bg: color-mix(in srgb, #3fae7a 15%, transparent);
+    --mib-pres-watch: color-mix(in srgb, #c98a2b 60%, var(--mib-text));
+    --mib-pres-watch-bg: color-mix(in srgb, #c98a2b 15%, transparent);
+    --mib-pres-bg-chip: color-mix(in srgb, var(--mib-text) 78%, var(--SmartThemeQuoteColor, #8fb4ff));
+    --mib-pres-bg-bg: color-mix(in srgb, var(--mib-text) 9%, transparent);
+    --mib-pres-left: color-mix(in srgb, #d9476a 62%, var(--mib-text));
+    --mib-pres-left-bg: color-mix(in srgb, #d9476a 14%, transparent);
+
+    --mib-shadow: 0 10px 28px var(--SmartThemeShadowColor, rgba(0, 0, 0, 0.35));
+}
+
+/* Chips and header buttons tint towards the theme's own surface instead of
+   black, so dark accent text keeps its contrast on light SillyTavern themes. */
+.mib-theme-tavern :is(.mib-chip, .mib-status-chip) {
+    background: color-mix(in srgb, var(--mib-accent) 10%, transparent);
+    border-color: color-mix(in srgb, var(--mib-accent) 30%, transparent);
+}
+
+.mib-theme-tavern .mib-mood {
+    background: color-mix(in srgb, var(--mib-accent-2) 12%, transparent);
+    border-color: color-mix(in srgb, var(--mib-accent-2) 32%, transparent);
+}
+
+.mib-theme-tavern :is(.mib-style-btn, .mib-dossier-btn, .mib-panel-mode-btn, .mib-debug-btn) {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.01)),
+        color-mix(in srgb, var(--SmartThemeChatTintColor, transparent) 45%, transparent);
+    color: color-mix(in srgb, var(--mib-muted) 68%, var(--mib-text));
+}
+
+.mib-theme-tavern .mib-meta span {
+    background: color-mix(in srgb, var(--mib-accent-2) 8%, transparent);
+    color: color-mix(in srgb, var(--mib-muted) 55%, var(--mib-text));
+}
+
+.mib-theme-tavern .mib-chronicle-add-btn {
+    background: color-mix(in srgb, var(--mib-accent) 12%, transparent);
 }
 
 .mib-theme-tavern.mib-board,
-#mib_floating_host.mib-theme-tavern .mib-floating-shell,
-#mib_dock_host.mib-theme-tavern .mib-dock-panel {
+.mib-theme-tavern :is(.mib-floating-shell, .mib-dock-panel, .mib-mobile-panel-shell) {
     font-family: var(--mainFontFamily, var(--mib-font-sans));
     background:
         radial-gradient(circle at 88% 4%, color-mix(in srgb, var(--SmartThemeQuoteColor, #8fb4ff) 12%, transparent), transparent 42%),
         color-mix(in srgb, var(--SmartThemeBlurTintColor, #16181e) 86%, transparent);
-    backdrop-filter: blur(var(--blurStrength, 10px));
-    -webkit-backdrop-filter: blur(var(--blurStrength, 10px));
-    border-color: var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.18));
+    backdrop-filter: blur(var(--SmartThemeBlurStrength, 10px));
+    -webkit-backdrop-filter: blur(var(--SmartThemeBlurStrength, 10px));
+    border-color: var(--SmartThemeBorderColor, rgba(128, 128, 128, 0.3));
 }
 
 .mib-theme-tavern :is(.mib-header, .mib-section, .mib-char, .mib-rel, .mib-compact-rel) {
-    background: color-mix(in srgb, var(--SmartThemeChatTintColor, rgba(255, 255, 255, 0.04)) 55%, rgba(0, 0, 0, 0.18));
-    border-color: color-mix(in srgb, var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.14)) 75%, transparent);
+    background: color-mix(in srgb, var(--SmartThemeChatTintColor, transparent) 60%, var(--mib-highlight));
+    border-color: var(--mib-soft-border);
 }
 
 .mib-theme-tavern .mib-thought {
@@ -3876,12 +4076,12 @@
 /* Classic bars on Tavern theme adapt to Quote & Em colors */
 .mib-theme-tavern.mib-bars-classic .mib-bar-fill.mib-bar-affection-pos {
     color: var(--SmartThemeQuoteColor, #5ee6a0);
-    background: linear-gradient(90deg, color-mix(in srgb, var(--SmartThemeQuoteColor, #5ee6a0) 55%, #000), var(--SmartThemeQuoteColor, #5ee6a0));
+    background: linear-gradient(90deg, color-mix(in srgb, var(--SmartThemeQuoteColor, #5ee6a0) 55%, #000000), var(--SmartThemeQuoteColor, #5ee6a0));
 }
 
 .mib-theme-tavern.mib-bars-classic .mib-bar-fill.mib-bar-trust-pos {
     color: var(--SmartThemeEmColor, #6bc5ff);
-    background: linear-gradient(90deg, color-mix(in srgb, var(--SmartThemeEmColor, #6bc5ff) 55%, #000), var(--SmartThemeEmColor, #6bc5ff));
+    background: linear-gradient(90deg, color-mix(in srgb, var(--SmartThemeEmColor, #6bc5ff) 55%, #000000), var(--SmartThemeEmColor, #6bc5ff));
 }
 
 .mib-theme-tavern.mib-bars-classic .mib-bar-fill.mib-bar-love-pos {
@@ -3889,12 +4089,189 @@
     background: linear-gradient(90deg, var(--SmartThemeQuoteColor, #8646cc), var(--SmartThemeEmColor, #cc91ff));
 }
 
+
 /* =========================================================
    MOBILE PANEL & RESPONSIVE BREAKPOINTS
+   SillyTavern switches to its narrow layout at 1000px; there the
+   side dock becomes a panel that slides in over the chat.
    ========================================================= */
 
 #mib_mobile_panel_host {
     display: none;
+}
+
+/* Dimmed chat behind the open mobile panel; a tap closes the panel. */
+#mib_mobile_backdrop {
+    display: none;
+}
+
+@media (max-width: 1000px) {
+    #mib_mobile_panel_host {
+        position: fixed !important;
+        top: 68px !important;
+        width: min(84vw, 370px) !important;
+        height: calc(100dvh - 150px) !important;
+        z-index: 999999 !important;
+        display: block !important;
+        color: var(--mib-text) !important;
+        background:
+            radial-gradient(circle at top right, color-mix(in srgb, var(--mib-accent) 14%, transparent), transparent 42%),
+            linear-gradient(135deg, var(--mib-bg-1), var(--mib-bg-2), var(--mib-bg-3)) !important;
+        border: 1px solid var(--mib-border) !important;
+        box-shadow: var(--mib-shadow) !important;
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    /* A fixed box without a side anchor stays where the flow would put it. */
+    #mib_mobile_panel_host.mib-mobile-panel-left {
+        left: 0 !important;
+        right: auto !important;
+        border-left: none !important;
+        border-radius: 0 var(--mib-r-xl) var(--mib-r-xl) 0 !important;
+    }
+
+    #mib_mobile_panel_host.mib-mobile-panel-right {
+        right: 0 !important;
+        left: auto !important;
+        border-right: none !important;
+        border-radius: var(--mib-r-xl) 0 0 var(--mib-r-xl) !important;
+    }
+
+    /* Collapsed, the panel is off the screen and only the handle shows. */
+    #mib_mobile_panel_host.mib-mobile-panel-left.mib-mobile-panel-collapsed {
+        transform: translateX(-100%) !important;
+    }
+
+    #mib_mobile_panel_host.mib-mobile-panel-right.mib-mobile-panel-collapsed {
+        transform: translateX(100%) !important;
+    }
+
+    #mib_mobile_panel_host.mib-mobile-panel-open {
+        transform: translateX(0) !important;
+    }
+
+    #mib_mobile_backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 999998;
+        display: block;
+        background: rgba(0, 0, 0, 0.32);
+        border: 0;
+        padding: 0;
+        animation: mib-fade-in 0.2s ease both;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .mib-mobile-panel-toggle {
+        position: absolute !important;
+        top: 96px !important;
+        left: -26px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 26px !important;
+        height: 96px !important;
+        padding: 0 !important;
+        z-index: 5 !important;
+        border: 1px solid var(--mib-border) !important;
+        border-right: none !important;
+        border-radius: var(--mib-r-btn) 0 0 var(--mib-r-btn) !important;
+        background: linear-gradient(135deg, var(--mib-bg-2), var(--mib-bg-1)) !important;
+        color: var(--mib-accent) !important;
+        cursor: pointer !important;
+        box-shadow: -6px 8px 18px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    #mib_mobile_panel_host.mib-mobile-panel-left .mib-mobile-panel-toggle {
+        left: auto !important;
+        right: -26px !important;
+        border: 1px solid var(--mib-border) !important;
+        border-left: none !important;
+        border-radius: 0 var(--mib-r-btn) var(--mib-r-btn) 0 !important;
+        box-shadow: 6px 8px 18px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    .mib-mobile-panel-grip {
+        width: 4px;
+        height: 4px;
+        border-radius: 999px;
+        background: currentColor;
+        box-shadow: 0 8px 0 currentColor, 0 -8px 0 currentColor;
+        opacity: 0.85;
+    }
+
+    /* The toggle is named for screen readers; the grip is its visible form. */
+    .mib-mobile-panel-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .mib-mobile-panel-shell {
+        position: relative !important;
+        z-index: 2 !important;
+        width: 100% !important;
+        height: 100% !important;
+        overflow: hidden !important;
+        background:
+            radial-gradient(circle at 88% 4%, color-mix(in srgb, var(--mib-accent) 14%, transparent), transparent 40%),
+            radial-gradient(circle at 12% 96%, color-mix(in srgb, var(--mib-accent-2) 10%, transparent), transparent 45%);
+    }
+
+    .mib-mobile-panel-body {
+        width: 100% !important;
+        height: 100% !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .mib-mobile-board {
+        min-height: 100% !important;
+        padding: 10px !important;
+    }
+
+    .mib-mobile-head {
+        margin-bottom: 8px;
+        padding: 8px 10px;
+        border-radius: var(--mib-r-md);
+        background: var(--mib-surface);
+        border: 1px solid var(--mib-soft-border);
+    }
+
+    .mib-mobile-head-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .mib-mobile-titles {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .mib-mobile-title {
+        color: var(--mib-text);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .mib-mobile-subtitle {
+        margin-top: 2px;
+        color: var(--mib-accent);
+        font-size: 11px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
 }
 
 @media (max-width: 760px) {
@@ -3966,252 +4343,1119 @@
         min-width: 0;
         resize: vertical;
     }
+}
 
-    #mib_mobile_panel_host {
-        position: fixed !important;
-        top: 68px !important;
-        width: min(84vw, 370px) !important;
-        height: calc(100dvh - 150px) !important;
-        z-index: 999999 !important;
-        display: block !important;
-        color: var(--mib-text) !important;
-        background:
-            radial-gradient(circle at top right, color-mix(in srgb, var(--mib-accent) 14%, transparent), transparent 42%),
-            linear-gradient(135deg, var(--mib-bg-1), var(--mib-bg-2), var(--mib-bg-3)) !important;
-        border: 1px solid var(--mib-border) !important;
-        box-shadow: var(--mib-shadow) !important;
-        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
-    }
+/* =========================================================
+   SIDE DOCK: MAKE ROOM FOR THE PANEL
+   With "keep the chat clear" on, the chat column is centred in
+   the space next to an open dock instead of being covered.
+   ========================================================= */
 
-    #mib_mobile_panel_host.mib-mobile-panel-left {
-        border-left: none !important;
-        border-radius: 0 14px 14px 0 !important;
-    }
+#sheld.mib-dock-push-right,
+#sheld.mib-dock-push-left {
+    --mib-free: calc(100vw - var(--sheldWidth, 50vw));
+    --mib-side: max(0px, calc((var(--mib-free) - var(--mib-dock-w)) / 2));
+    margin-right: auto;
+}
 
-    #mib_mobile_panel_host.mib-mobile-panel-right {
-        border-right: none !important;
-        border-radius: 14px 0 0 14px !important;
-    }
+#sheld.mib-dock-push-right {
+    margin-left: var(--mib-side);
+}
 
-    #mib_mobile_panel_host.mib-mobile-panel-left.mib-mobile-panel-collapsed {
-        transform: translateX(calc(-100% + 34px)) !important;
-    }
-
-    #mib_mobile_panel_host.mib-mobile-panel-left.mib-mobile-panel-open,
-    #mib_mobile_panel_host.mib-mobile-panel-right.mib-mobile-panel-open {
-        transform: translateX(0) !important;
-    }
-
-    #mib_mobile_panel_host.mib-mobile-panel-right.mib-mobile-panel-collapsed {
-        transform: translateX(calc(100% - 34px)) !important;
-    }
-
-    .mib-mobile-panel-toggle {
-        position: absolute !important;
-        top: 110px !important;
-        width: 34px !important;
-        height: 112px !important;
-        z-index: 5 !important;
-        writing-mode: vertical-rl !important;
-        text-orientation: mixed !important;
-        padding: 12px 6px !important;
-        border: 1px solid var(--mib-border) !important;
-        background: linear-gradient(135deg, var(--mib-bg-2), var(--mib-bg-1)) !important;
-        color: var(--mib-accent) !important;
-        font-size: 11px !important;
-        font-weight: 800 !important;
-        letter-spacing: 1px !important;
-        cursor: pointer !important;
-        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35) !important;
-    }
-
-    #mib_mobile_panel_host.mib-mobile-panel-left .mib-mobile-panel-toggle {
-        right: -34px !important;
-        border-left: none !important;
-        border-radius: 0 8px 8px 0 !important;
-    }
-
-    #mib_mobile_panel_host.mib-mobile-panel-right .mib-mobile-panel-toggle {
-        left: -34px !important;
-        border-right: none !important;
-        border-radius: 8px 0 0 8px !important;
-    }
-
-    .mib-mobile-panel-shell {
-        position: relative !important;
-        z-index: 2 !important;
-        width: 100% !important;
-        height: 100% !important;
-        overflow: hidden !important;
-    }
-
-    .mib-mobile-panel-body {
-        width: 100% !important;
-        height: 100% !important;
-        overflow-y: auto !important;
-        overflow-x: hidden !important;
-    }
-
-    .mib-mobile-board {
-        min-height: 100% !important;
-        padding: 10px !important;
-    }
-
-    .mib-mobile-head {
-        margin-bottom: 8px;
-        padding: 8px 10px;
-        border-radius: 10px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid var(--mib-soft-border);
-    }
-
-    .mib-mobile-head-top {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-    }
-
-    .mib-mobile-titles {
-        min-width: 0;
-        flex: 1;
-    }
-
-    .mib-mobile-title {
-        color: var(--mib-text);
-        font-size: 12px;
-        font-weight: 800;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
-
-    .mib-mobile-subtitle {
-        margin-top: 2px;
-        color: var(--mib-accent);
-        font-size: 10px;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-    }
+#sheld.mib-dock-push-left {
+    margin-left: calc(min(var(--mib-dock-w), var(--mib-free)) + var(--mib-side));
 }
 
 /* =========================================================
    CORNER SHAPE SYSTEM (AUTO BY THEME / ROUND / SHARP)
-   Protects borders from external SillyTavern CSS overrides
+   Boards and panel hosts carry one class: mib-corners-auto,
+   mib-corners-round or mib-corners-sharp ("auto" is resolved by
+   the script). It sets the radii as custom properties, and every
+   part reads them, so one rule per element group covers inline
+   boards, the floating window, the dock and the mobile panel.
+   !important keeps external SillyTavern theme CSS from reshaping them.
    ========================================================= */
 
-/* 1. Мягкие углы по умолчанию (и при принудительном выборе Round) */
+.mib-board,
+#mib_floating_host,
+#mib_dock_host,
+#mib_mobile_panel_host {
+    --mib-r-xl: 16px;
+    --mib-r-lg: 12px;
+    --mib-r-md: 9px;
+    --mib-r-btn: 8px;
+    --mib-r-chip: 999px;
+}
+
+.mib-corners-sharp {
+    --mib-r-xl: 4px;
+    --mib-r-lg: 3px;
+    --mib-r-md: 3px;
+    --mib-r-btn: 3px;
+    --mib-r-chip: 3px;
+}
+
 .mib-board,
 .mib-floating-shell,
-.mib-corners-round.mib-board,
-.mib-corners-round .mib-floating-shell {
-    border-radius: 16px !important;
+.mib-dock-panel,
+.mib-mobile-panel-shell {
+    border-radius: var(--mib-r-xl) !important;
 }
 
-.mib-board :is(.mib-header, .mib-section, .mib-rel, .mib-tabs, .mib-style-menu, .mib-dossier-panel, .mib-xml-inspector),
-.mib-corners-round :is(.mib-header, .mib-section, .mib-rel, .mib-tabs, .mib-style-menu, .mib-dossier-panel, .mib-xml-inspector) {
-    border-radius: 12px !important;
+:is(.mib-board, .mib-corners-auto, .mib-corners-round, .mib-corners-sharp)
+    :is(.mib-header, .mib-section, .mib-rel, .mib-tabs, .mib-style-menu, .mib-dossier-panel, .mib-xml-inspector, .mib-notice) {
+    border-radius: var(--mib-r-lg) !important;
 }
 
-.mib-board :is(.mib-char, .mib-compact-rel, .mib-thought, .mib-tab, .mib-notes-input, .mib-xml-editor, .mib-chronicle-input),
-.mib-corners-round :is(.mib-char, .mib-compact-rel, .mib-thought, .mib-tab, .mib-notes-input, .mib-xml-editor, .mib-chronicle-input) {
-    border-radius: 9px !important;
+:is(.mib-board, .mib-corners-auto, .mib-corners-round, .mib-corners-sharp)
+    :is(.mib-char, .mib-compact-rel, .mib-thought, .mib-tab, .mib-notes-input, .mib-xml-editor, .mib-chronicle-input) {
+    border-radius: var(--mib-r-md) !important;
 }
 
-.mib-board :is(.mib-style-btn, .mib-dossier-btn, .mib-panel-mode-btn, .mib-debug-btn, .mib-floating-close, .mib-chronicle-add-btn),
-.mib-corners-round :is(.mib-style-btn, .mib-dossier-btn, .mib-panel-mode-btn, .mib-debug-btn, .mib-floating-close, .mib-chronicle-add-btn) {
-    border-radius: 8px !important;
+:is(.mib-board, .mib-corners-auto, .mib-corners-round, .mib-corners-sharp)
+    :is(.mib-style-btn, .mib-dossier-btn, .mib-panel-mode-btn, .mib-debug-btn, .mib-floating-close, .mib-chronicle-add-btn, .mib-notice-fix) {
+    border-radius: var(--mib-r-btn) !important;
 }
 
-.mib-board :is(.mib-meta span, .mib-chip, .mib-status-chip, .mib-presence-chip, .mib-mini-stat, .mib-char-icon, .mib-pin-btn),
-.mib-corners-round :is(.mib-meta span, .mib-chip, .mib-status-chip, .mib-presence-chip, .mib-mini-stat, .mib-char-icon, .mib-pin-btn) {
-    border-radius: 999px !important;
+:is(.mib-board, .mib-corners-auto, .mib-corners-round, .mib-corners-sharp)
+    :is(.mib-meta span, .mib-chip, .mib-status-chip, .mib-presence-chip, .mib-mini-stat, .mib-char-icon, .mib-pin-btn, .mib-tab-badge) {
+    border-radius: var(--mib-r-chip) !important;
 }
 
-/* В режиме Авто сохраняем квадратную печать-ханко у Porcelain */
+/* =========================================================
+   2.3 ADDITIONS
+   Notices, toasts, history charts, settings groups.
+   ========================================================= */
+
+/* Settings page: grouped rows, theme-aware colours */
+.mib-settings [hidden] {
+    display: none !important;
+}
+
+.mib-settings .mib-group-title {
+    margin: 16px 0 8px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--SmartThemeBorderColor, rgba(128, 128, 128, 0.35));
+    color: var(--SmartThemeEmColor, #9aa3b5);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.mib-settings .mib-group-title:first-of-type {
+    margin-top: 12px;
+}
+
+.mib-settings .mib-setting-row-main {
+    margin-bottom: 4px;
+}
+
+.mib-settings .mib-setting-row-indent {
+    padding-left: 24px;
+}
+
+.mib-settings .mib-footnote {
+    margin-top: 12px;
+    color: var(--SmartThemeEmColor, #8892a6);
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+.mib-status-on {
+    color: #3f9e6c;
+}
+
+.mib-status-off {
+    color: var(--SmartThemeEmColor, #888888);
+}
+
+/* While a reply is streaming, its half-received XML is hidden by CSS at once;
+   the script removes it for good once the block is complete. */
+html.mib-hide-raw .mes_text :is(mom_infoblock, chars, rels, thk, chronicle) {
+    display: none;
+}
+
+/* Notice strip in a message whose block could not be read. It sits in the
+   message, so it follows the SillyTavern colours. */
+.mib-notice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 7px 8px 7px 12px;
+    border: 1px dashed color-mix(in srgb, #d08a2c 60%, transparent);
+    border-radius: 10px;
+    background: color-mix(in srgb, #d08a2c 12%, transparent);
+    color: var(--SmartThemeBodyColor, inherit);
+    font-family: var(--mib-font-sans);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.mib-notice-warn {
+    margin: 0 0 10px;
+}
+
+.mib-notice-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.mib-notice-fix {
+    flex: none;
+    padding: 3px 10px;
+    border: 1px solid color-mix(in srgb, #d08a2c 60%, transparent);
+    border-radius: 8px;
+    background: color-mix(in srgb, #d08a2c 18%, transparent);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.mib-notice-fix:hover {
+    background: color-mix(in srgb, #d08a2c 30%, transparent);
+}
+
+/* Notes tab: the arrow says the notes are on their way to the model */
+.mib-tab-badge-injected {
+    color: var(--mib-good);
+}
+
+.mib-notes-flag {
+    margin-left: 8px;
+    color: var(--mib-good);
+    font-size: calc(10.5px * var(--mib-font-scale));
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    opacity: 0.9;
+    text-transform: none;
+}
+
+/* A thought whose owner the model left unclear */
+.mib-thought-unresolved {
+    border-left-style: dashed;
+    opacity: 0.9;
+}
+
+/* Threads are closed with a tick instead of a cross */
+.mib-chronicle-done {
+    color: var(--mib-good);
+    font-size: 13px;
+    line-height: 1;
+}
+
+/* Relationship history: one line per meter, full range -100..100.
+   The line stays inside its own strip and keeps clear of the bar above it. */
+.mib-spark {
+    display: block;
+    width: 100%;
+    height: 18px;
+    margin-top: 5px;
+    overflow: hidden;
+    opacity: 0.9;
+}
+
+.mib-spark-zero {
+    stroke: color-mix(in srgb, var(--mib-text) 20%, transparent);
+    stroke-width: 1;
+    stroke-dasharray: 2 3;
+}
+
+.mib-spark-line {
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+.mib-spark-a { stroke: var(--mib-spark-a, #6ee7a8); }
+.mib-spark-tr { stroke: var(--mib-spark-tr, #8fb4ff); }
+.mib-spark-l { stroke: var(--mib-spark-l, #c09cff); }
+
+/* Toasts: the extension brings its own so it depends on no other global */
+#mib_toast_host {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 1000000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    font-family: var(--mib-font-sans, sans-serif);
+}
+
+.mib-toast {
+    max-width: min(440px, 86vw);
+    padding: 9px 16px;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(128, 128, 128, 0.4));
+    border-radius: 10px;
+    background: var(--SmartThemeBlurTintColor, #1b1b1f);
+    color: var(--SmartThemeBodyColor, #eeeeee);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    font-size: 13px;
+    line-height: 1.4;
+    animation: mib-toast-in 0.22s ease both;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.mib-toast-success {
+    border-color: color-mix(in srgb, #3fae7a 65%, transparent);
+}
+
+.mib-toast-error {
+    border-color: color-mix(in srgb, #d9476a 70%, transparent);
+}
+
+.mib-toast-out {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+@keyframes mib-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes mib-toast-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Keyboard focus is visible on every control of the extension */
+:is(.mib-board, #mib_floating_host, #mib_dock_host, #mib_mobile_panel_host, .mib-settings)
+    :is(button, select, input, textarea):focus-visible {
+    outline: 2px solid var(--mib-accent, var(--SmartThemeQuoteColor, #8fb4ff));
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :is(.mib-board, .mib-floating-shell, .mib-dock-panel, #mib_mobile_panel_host, .mib-toast, .mib-bar-fill, .mib-tab) {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* A panel flush with a screen edge stays square on that edge */
+.mib-dock-right .mib-dock-panel {
+    border-radius: var(--mib-r-xl) 0 0 var(--mib-r-xl) !important;
+}
+
+.mib-dock-left .mib-dock-panel {
+    border-radius: 0 var(--mib-r-xl) var(--mib-r-xl) 0 !important;
+}
+
+/* Auto mode keeps the square seal of the Porcelain theme */
 .mib-corners-auto.mib-theme-porcelain .mib-char-icon {
     border-radius: 5px !important;
 }
 
-/* 2. Острые углы: принудительно (.mib-corners-sharp) ИЛИ Авто для брутальных/ретро тем (включая Kanon.exe) */
-:is(
-    .mib-corners-sharp,
-    .mib-corners-auto:is(
-        .mib-theme-kanon,
-        .mib-theme-disco,
-        .mib-theme-terminal,
-        .mib-theme-systemlog,
-        .mib-theme-casefile,
-        .mib-theme-vhs,
-        .mib-theme-neonquest,
-        .mib-theme-lockdown,
-        .mib-theme-silvernitrate,
-        .mib-theme-pixel
-    )
-):is(.mib-board, #mib_floating_host, #mib_dock_host, #mib_mobile_panel_host),
-:is(
-    .mib-corners-sharp,
-    .mib-corners-auto:is(
-        .mib-theme-kanon,
-        .mib-theme-disco,
-        .mib-theme-terminal,
-        .mib-theme-systemlog,
-        .mib-theme-casefile,
-        .mib-theme-vhs,
-        .mib-theme-neonquest,
-        .mib-theme-lockdown,
-        .mib-theme-silvernitrate,
-        .mib-theme-pixel
-    )
-) .mib-floating-shell {
-    border-radius: 4px !important;
+/* =========================================================
+   NARROW BOARDS
+   The dock and a phone give the board about 300px. A smaller title
+   and smaller header buttons keep most titles on one line there.
+   ========================================================= */
+
+@container (max-width: 380px) {
+    .mib-board .mib-title-row,
+    .mib-board .mib-compact-topbar {
+        gap: 8px;
+    }
+
+    .mib-board .mib-title {
+        font-size: calc(12px * var(--mib-font-scale));
+        letter-spacing: 1.3px;
+    }
+
+    .mib-board.mib-theme-obsidianregistry .mib-title {
+        font-size: calc(16px * var(--mib-font-scale));
+    }
+
+    .mib-board .mib-title-actions {
+        gap: 4px;
+    }
+
+    .mib-board :is(.mib-style-btn, .mib-dossier-btn, .mib-panel-mode-btn, .mib-debug-btn) {
+        height: 24px;
+        min-width: 24px;
+        padding: 0 5px;
+        font-size: calc(11px * var(--mib-font-scale));
+    }
+
+    /* Case File keeps room for its stamp: the buttons go under the title. */
+    .mib-board.mib-theme-casefile .mib-title-row {
+        flex-wrap: wrap;
+        row-gap: 6px;
+        padding-right: 100px;
+    }
+
+    .mib-board.mib-theme-casefile .mib-title-actions {
+        margin-left: auto;
+    }
 }
 
-:is(
-    .mib-corners-sharp,
-    .mib-corners-auto:is(
-        .mib-theme-kanon,
-        .mib-theme-disco,
-        .mib-theme-terminal,
-        .mib-theme-systemlog,
-        .mib-theme-casefile,
-        .mib-theme-vhs,
-        .mib-theme-neonquest,
-        .mib-theme-lockdown,
-        .mib-theme-silvernitrate,
-        .mib-theme-pixel
-    )
-) :is(
-    .mib-header,
-    .mib-section,
-    .mib-rel,
-    .mib-tabs,
-    .mib-tab,
-    .mib-char,
-    .mib-compact-rel,
-    .mib-thought,
-    .mib-notes-input,
-    .mib-xml-editor,
-    .mib-chronicle-input,
-    .mib-chronicle-add-btn,
-    .mib-style-menu,
-    .mib-dossier-panel,
-    .mib-xml-inspector,
-    .mib-style-btn,
-    .mib-dossier-btn,
-    .mib-panel-mode-btn,
-    .mib-debug-btn,
-    .mib-floating-close,
-    .mib-meta span,
-    .mib-chip,
-    .mib-status-chip,
-    .mib-presence-chip,
-    .mib-mini-stat,
-    .mib-char-icon,
-    .mib-pin-btn
-) {
-    border-radius: 3px !important;
+
+/* =========================================================
+   2.4 THEME CATALOG
+   The style menu shows every theme as a small sample of the board.
+   ========================================================= */
+
+.mib-theme-picker {
+    margin-bottom: 4px;
 }
+
+/* The row of the current theme; it folds and unfolds the catalogue */
+.mib-theme-current {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    text-align: left;
+    appearance: none;
+    cursor: pointer;
+    padding: 6px 8px 6px 6px;
+    border-radius: var(--mib-radius-md);
+    border: 1px solid var(--mib-soft-border);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--mib-text);
+    font: inherit;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.mib-theme-current:hover {
+    border-color: var(--mib-border);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.mib-theme-current:focus-visible {
+    outline: 2px solid var(--mib-accent);
+    outline-offset: 2px;
+}
+
+.mib-theme-current-thumb {
+    flex: none;
+    width: 96px;
+    height: 58px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.mib-theme-current-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.mib-theme-current-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mib-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mib-theme-current-label b {
+    color: var(--mib-text);
+    font-weight: 800;
+}
+
+.mib-theme-current-desc {
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--mib-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.mib-theme-current-chevron {
+    flex: none;
+    color: var(--mib-muted);
+    transition: transform 0.18s ease;
+}
+
+.mib-theme-current[aria-expanded="false"] .mib-theme-current-chevron {
+    transform: rotate(-90deg);
+}
+
+/* Search and the choice of what to show */
+.mib-theme-catalog {
+    margin: 8px 0 10px;
+}
+
+.mib-theme-catalog-closed {
+    display: none;
+}
+
+.mib-theme-catalog-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.mib-theme-search {
+    flex: 1 1 130px;
+    min-width: 0;
+    border-radius: 8px;
+    border: 1px solid var(--mib-soft-border);
+    background: var(--mib-field-bg);
+    color: var(--mib-text);
+    padding: 5px 9px;
+    font-size: 12px;
+    outline: none;
+}
+
+.mib-theme-search::placeholder {
+    color: var(--mib-muted);
+}
+
+.mib-theme-search:focus {
+    border-color: var(--mib-accent);
+}
+
+.mib-theme-filter {
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.22);
+    border: 1px solid var(--mib-soft-border);
+}
+
+.mib-theme-filter-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--mib-muted);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.mib-theme-filter-btn:hover {
+    color: var(--mib-text);
+}
+
+.mib-theme-filter-btn:focus-visible {
+    outline: 2px solid var(--mib-accent);
+    outline-offset: 1px;
+}
+
+.mib-theme-filter-on {
+    background: color-mix(in srgb, var(--mib-accent) 22%, transparent);
+    color: var(--mib-text);
+}
+
+/* The grid scrolls on its own, so the menu stays short */
+.mib-theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+    gap: 8px;
+    max-height: min(30vh, 300px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 2px 4px 2px 2px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--mib-border) transparent;
+}
+
+.mib-theme-grid::-webkit-scrollbar {
+    width: 6px;
+}
+
+.mib-theme-grid::-webkit-scrollbar-thumb {
+    background: var(--mib-border);
+    border-radius: 999px;
+}
+
+.mib-theme-catalog-empty {
+    grid-column: 1 / -1;
+    padding: 14px 6px;
+    text-align: center;
+    color: var(--mib-muted);
+    font-size: 12px;
+}
+
+/* One theme */
+.mib-theme-card {
+    position: relative;
+    container-type: inline-size;
+}
+
+.mib-theme-card-pick {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    color: var(--mib-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.mib-theme-card-thumb {
+    display: block;
+    aspect-ratio: 16 / 10;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    box-shadow:
+        0 0 0 1px var(--mib-soft-border),
+        0 3px 10px rgba(0, 0, 0, 0.35);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mib-theme-card-pick:hover .mib-theme-card-thumb {
+    transform: translateY(-2px);
+    box-shadow:
+        0 0 0 1px var(--mib-border),
+        0 7px 16px rgba(0, 0, 0, 0.45);
+}
+
+.mib-theme-card-pick:focus-visible {
+    outline: none;
+}
+
+.mib-theme-card-pick:focus-visible .mib-theme-card-thumb {
+    box-shadow: 0 0 0 2px var(--mib-accent);
+}
+
+.mib-theme-card-active .mib-theme-card-thumb {
+    border-color: var(--mib-accent);
+    box-shadow:
+        0 0 0 1px var(--mib-accent),
+        0 0 14px color-mix(in srgb, var(--mib-accent) 45%, transparent);
+}
+
+.mib-theme-card-name {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    min-width: 0;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mib-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mib-theme-card-active .mib-theme-card-name {
+    color: var(--mib-text);
+}
+
+.mib-theme-card-mark {
+    flex: none;
+    font-style: normal;
+    font-weight: 900;
+    color: var(--mib-accent);
+}
+
+.mib-theme-card-fav {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    appearance: none;
+    border: 1px solid var(--mib-soft-border);
+    border-radius: 999px;
+    background: rgba(8, 10, 16, 0.62);
+    color: var(--mib-muted);
+    padding: 0;
+    cursor: pointer;
+    line-height: 0;
+    opacity: 0;
+    transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.mib-theme-card-fav svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+}
+
+.mib-theme-card-fav:hover {
+    color: var(--mib-text);
+    background: rgba(8, 10, 16, 0.85);
+}
+
+.mib-theme-card-fav:focus-visible {
+    outline: 2px solid var(--mib-accent);
+    outline-offset: 1px;
+}
+
+.mib-theme-card-fav-on {
+    color: #ff6b8a;
+}
+
+.mib-theme-card-fav-on svg {
+    fill: currentColor;
+}
+
+/* The heart appears over a card and stays on a favourite */
+.mib-theme-card:hover .mib-theme-card-fav,
+.mib-theme-card-fav:focus-visible,
+.mib-theme-card-fav-on {
+    opacity: 1;
+}
+
+/* On a touch screen it is always at hand */
+@media (hover: none) {
+    .mib-theme-card-fav {
+        opacity: 1;
+    }
+}
+
+/* The sample: a small board in the theme's own colours, fonts and decoration.
+   Its sizes are in em, so the same sample fits a wide and a narrow card. */
+.mib-thumb {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0.8em 1em;
+    border-radius: 0;
+    box-shadow: none;
+    container-type: normal;
+    font-size: 9px;
+    line-height: 1.25;
+}
+
+.mib-theme-card .mib-thumb {
+    font-size: 7cqw;
+}
+
+.mib-theme-current .mib-thumb {
+    font-size: 7px;
+}
+
+/* A sample does not move */
+.mib-thumb,
+.mib-thumb * {
+    animation: none !important;
+    transition: none !important;
+}
+
+.mib-thumb-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6em;
+}
+
+.mib-thumb .mib-thumb-title {
+    font-size: 1em;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mib-thumb-tabs {
+    display: inline-flex;
+    gap: 0.25em;
+    flex: none;
+}
+
+.mib-thumb-tabs i {
+    width: 1.6em;
+    height: 0.8em;
+    border-radius: 0.2em;
+    background: rgba(127, 127, 127, 0.28);
+}
+
+.mib-thumb-tabs i:first-child {
+    background: var(--mib-accent);
+}
+
+.mib-thumb-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+    min-width: 0;
+}
+
+.mib-thumb-scene {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.25em 0.5em;
+    border-radius: 0.3em;
+    background: rgba(127, 127, 127, 0.14);
+    color: var(--mib-text);
+    font-size: 0.95em;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.mib-thumb-char {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    color: var(--mib-text);
+    font-size: 0.95em;
+    white-space: nowrap;
+}
+
+.mib-thumb-char b {
+    font-weight: 700;
+}
+
+.mib-thumb-char i {
+    flex: none;
+    width: 3.4em;
+    height: 0.9em;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--mib-accent) 30%, transparent);
+}
+
+.mib-thumb .mib-thumb-bar {
+    height: 0.7em;
+}
+
+/* Phones: the catalogue takes more of the panel */
+@media (max-width: 600px) {
+    .mib-theme-grid {
+        grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+        max-height: 42vh;
+    }
+}
+
+
+/* =========================================================
+   2.4 PANEL CHROME
+   Icons, headings and controls shared by every panel and theme.
+   ========================================================= */
+
+/* The buttons of a header: one picture in every theme, a larger area to hit */
+.mib-style-btn,
+.mib-dossier-btn,
+.mib-panel-mode-btn,
+.mib-debug-btn,
+.mib-floating-close {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    padding: 0;
+    line-height: 1;
+}
+
+.mib-title-actions {
+    gap: 5px;
+}
+
+.mib-icon {
+    display: block;
+    flex: none;
+    width: 16px;
+    height: 16px;
+}
+
+:is(.mib-style-btn, .mib-dossier-btn, .mib-panel-mode-btn, .mib-debug-btn, .mib-floating-close, .mib-tab):focus-visible {
+    outline: 2px solid var(--mib-accent);
+    outline-offset: 1px;
+}
+
+/* The floating panel and the dock are named after the theme, as the board is */
+.mib-floating-title,
+.mib-dock-title {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    font-weight: 400;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: normal;
+}
+
+.mib-floating-header .mib-heading-main,
+.mib-dock-header .mib-heading-main {
+    font-size: calc(13px * var(--mib-font-scale));
+    letter-spacing: 1.4px;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mib-heading-sub {
+    color: var(--mib-accent);
+    font-size: calc(10px * var(--mib-font-scale));
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0.9;
+}
+
+/* The folded panel is a small pill with an icon */
+.mib-floating-launcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px 8px 11px;
+    letter-spacing: 1.4px;
+}
+
+.mib-floating-launcher .mib-icon {
+    width: 15px;
+    height: 15px;
+}
+
+/* =========================================================
+   2.4 COMPACT VIEW
+   A short list: who is in the scene and how the relations stand.
+   ========================================================= */
+
+.mib-compact-rel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 7px;
+    padding: 9px 12px 10px 13px;
+    border-left: 3px solid color-mix(in srgb, var(--mib-accent) 60%, transparent);
+    background:
+        linear-gradient(135deg, color-mix(in srgb, var(--mib-accent) 8%, transparent), rgba(0, 0, 0, 0.14)),
+        rgba(0, 0, 0, 0.18);
+}
+
+/* The name and the status take the first line, the numbers the second one */
+.mib-compact-rel-top {
+    display: contents;
+}
+
+.mib-compact-name {
+    font-size: calc(13px * var(--mib-font-scale));
+    font-weight: 800;
+}
+
+.mib-compact-stats {
+    grid-column: 1 / -1;
+    gap: 8px;
+}
+
+/* A thin track under every number shows how far it goes */
+.mib-compact-stat {
+    position: relative;
+    display: inline-flex;
+    padding-bottom: 4px;
+}
+
+.mib-compact-stat::before,
+.mib-compact-stat::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    height: 3px;
+    border-radius: 999px;
+}
+
+.mib-compact-stat::before {
+    left: 4px;
+    right: 4px;
+    background: rgba(127, 127, 127, 0.28);
+}
+
+.mib-compact-stat::after {
+    left: 4px;
+    width: calc((100% - 8px) * var(--mib-fill, 0));
+    background: var(--mib-track);
+}
+
+.mib-compact-stat-affection {
+    --mib-track: #34b87a;
+}
+
+.mib-compact-stat-trust {
+    --mib-track: #3c88d9;
+}
+
+.mib-compact-stat-love {
+    --mib-track: #8646cc;
+}
+
+.mib-compact-location {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--mib-soft-border);
+}
+
+/* =========================================================
+   2.4 NOTEPAD
+   In a panel of a fixed height the notepad takes the free space.
+   ========================================================= */
+
+.mib-floating-body > .mib-board:has(.mib-notes-section),
+.mib-dock-body > .mib-board:has(.mib-notes-section),
+.mib-mobile-panel-body .mib-board:has(.mib-notes-section) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.mib-board:has(.mib-notes-section) .mib-tab-body,
+.mib-board:has(.mib-notes-section) .mib-notes-section {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+}
+
+.mib-board:has(.mib-notes-section) .mib-notes-input {
+    flex: 1 1 auto;
+    resize: none;
+}
+
+/* =========================================================
+   2.4 READABILITY OVER A BRIGHT BACKGROUND
+   The panels of a themed SillyTavern lie over a picture or a video.
+   An almost opaque colour of the theme is laid under the theme's own
+   transparent layers, so the text stays readable and the look remains.
+   ========================================================= */
+
+.mib-board,
+.mib-floating-shell,
+.mib-dock-panel,
+.mib-mobile-panel-shell {
+    background-color: color-mix(in srgb, var(--mib-bg-1, #0d0f14) 90%, transparent);
+}
+
+/* =========================================================
+   2.4 EXTENSION SETTINGS
+   Switches, selects and section names in the SillyTavern drawer.
+   ========================================================= */
+
+/* A section name with a rule to the edge of the drawer */
+.mib-settings .mib-group-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.mib-settings .mib-group-title::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background: var(--SmartThemeBorderColor, rgba(128, 128, 128, 0.3));
+}
+
+/* Switches follow the SillyTavern theme; in the style menu they follow the panel theme */
+.mib-settings input[type="checkbox"],
+.mib-style-bind-check {
+    --mib-switch-on: var(--SmartThemeQuoteColor, #7ab8ff);
+    --mib-switch-knob: var(--SmartThemeBodyColor, #eee);
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    flex: none;
+    width: 36px;
+    height: 20px;
+    margin: 0;
+    border-radius: 999px;
+    border: 1px solid var(--SmartThemeBorderColor, rgba(128, 128, 128, 0.35));
+    background: color-mix(in srgb, var(--SmartThemeBodyColor, #9aa0aa) 20%, transparent);
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.mib-style-bind-check {
+    --mib-switch-on: var(--mib-accent);
+    --mib-switch-knob: var(--mib-text);
+    border-color: var(--mib-soft-border);
+    background: rgba(127, 127, 127, 0.25);
+}
+
+.mib-settings input[type="checkbox"]::before,
+.mib-style-bind-check::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--mib-switch-knob);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    transition: transform 0.18s ease;
+}
+
+.mib-settings input[type="checkbox"]:checked,
+.mib-style-bind-check:checked {
+    border-color: var(--mib-switch-on);
+    background: color-mix(in srgb, var(--mib-switch-on) 60%, transparent);
+}
+
+.mib-settings input[type="checkbox"]:checked::before,
+.mib-style-bind-check:checked::before {
+    transform: translateX(16px);
+}
+
+.mib-settings input[type="checkbox"]:focus-visible,
+.mib-style-bind-check:focus-visible {
+    outline: 2px solid var(--mib-switch-on);
+    outline-offset: 2px;
+}
+
+/* Selects: one height, one arrow that follows the text colour */
+.mib-settings select,
+.mib-style-menu select {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 32px;
+    padding: 0 30px 0 10px;
+    background-image:
+        linear-gradient(45deg, transparent 50%, currentColor 50%),
+        linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+        calc(100% - 16px) 13px,
+        calc(100% - 11px) 13px;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+/* The "hide" and "resolve" marks of a chronicle entry are controls: their colour
+   follows the text of the theme, which every theme keeps readable */
+:is(.mib-board, #mib_floating_host, #mib_dock_host, #mib_mobile_panel_host) .mib-chronicle-del {
+    color: color-mix(in srgb, var(--mib-text) 82%, transparent);
+}
+
+/* A theme that draws a picture on a board and on the shell of a floating
+   window, a dock or a mobile panel draws it once: the board selector of that
+   rule passes over the boards inside the floating window and the dock, and
+   the shell keeps the picture. The common glossy layer of a board stays.
+   (The selectors stand with the rules of the themes; see css_decor_once.py.) */

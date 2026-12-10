@@ -6,13 +6,22 @@
         </div>
 
         <div class="inline-drawer-content">
-            <div class="mib-setting-row">
+            <div class="mib-setting-row mib-setting-row-main">
                 <input type="checkbox" id="mib_enabled" />
-                <label for="mib_enabled"><b>Enable Mom Infoblock</b></label>
+                <label for="mib_enabled"><b data-mib-text="enable">Enable Mom Infoblock</b></label>
             </div>
 
+            <div id="mib_status" class="mib-status">Extension is inactive.</div>
+
+            <div id="mib_state_display" class="mib-state-display">
+                <b id="mib_state_label" data-mib-text="currentState">Current State:</b>
+                <div id="mib_state_summary" class="mib-state-summary">No state loaded.</div>
+            </div>
+
+            <div class="mib-group-title" data-mib-text="groupDisplay">Display</div>
+
             <div class="mib-setting-row">
-                <label for="mib_lang"><b>Language</b></label>
+                <label for="mib_lang"><b data-mib-text="language">Language</b></label>
                 <select id="mib_lang">
                     <option value="ru">Русский</option>
                     <option value="en">English</option>
@@ -20,122 +29,176 @@
             </div>
 
             <div class="mib-setting-row">
-                <label for="mib_display_mode"><b>Display Mode</b></label>
+                <label for="mib_display_mode"><b data-mib-text="displayMode" data-mib-title="displayModeHint">Display Mode</b></label>
                 <select id="mib_display_mode">
-                    <option value="inline">Inline</option>
-                    <option value="floating">Floating</option>
-                    <option value="dock">Side Dock</option>
-                    <option value="inline_dock">Inline + Side Dock</option>
+                    <option value="inline" data-mib-opt="displayInline">Inline</option>
+                    <option value="floating" data-mib-opt="displayFloating">Floating</option>
+                    <option value="dock" data-mib-opt="displayDock">Side Dock</option>
+                    <option value="inline_dock" data-mib-opt="displayInlineDock">Inline + Side Dock</option>
                 </select>
             </div>
 
-            <div class="mib-setting-row">
-                <label for="mib_dock_side"><b>Side Dock Position</b></label>
+            <div class="mib-setting-row" data-mib-requires="dock">
+                <label for="mib_dock_side"><b data-mib-text="dockSide">Side Dock Position</b></label>
                 <select id="mib_dock_side">
-                    <option value="right">Right</option>
-                    <option value="left">Left</option>
+                    <option value="right" data-mib-opt="dockRight">Right</option>
+                    <option value="left" data-mib-opt="dockLeft">Left</option>
+                </select>
+            </div>
+
+            <div class="mib-setting-row" data-mib-requires="dock">
+                <input type="checkbox" id="mib_dock_push" />
+                <label for="mib_dock_push" data-mib-text="dockPush">Keep the chat clear of the panel</label>
+            </div>
+
+            <div class="mib-setting-row" data-mib-requires="inline">
+                <label for="mib_inline_scope"><b data-mib-text="inlineScope" data-mib-title="inlineScopeHint">Board in messages</b></label>
+                <select id="mib_inline_scope">
+                    <option value="all" data-mib-opt="scopeAll">Everywhere</option>
+                    <option value="last10" data-mib-opt="scopeLast10">Last 10</option>
+                    <option value="last3" data-mib-opt="scopeLast3">Last 3</option>
+                    <option value="last1" data-mib-opt="scopeLast1">Last one only</option>
                 </select>
             </div>
 
             <div class="mib-setting-row">
-                <input type="checkbox" id="mib_hide_raw" />
-                <label for="mib_hide_raw">Hide raw XML from messages</label>
+                <label for="mib_font_size"><b data-mib-text="fontSize" data-mib-title="fontHint">Font Size</b></label>
+                <select id="mib_font_size">
+                    <option value="small" data-mib-opt="fontSmall">Small</option>
+                    <option value="normal" data-mib-opt="fontNormal">Normal</option>
+                    <option value="large" data-mib-opt="fontLarge">Large</option>
+                    <option value="xlarge" data-mib-opt="fontXLarge">Extra large</option>
+                </select>
             </div>
 
             <div class="mib-setting-row">
-                <input type="checkbox" id="mib_hide_thought_leaks" />
-                <label for="mib_hide_thought_leaks">Hide leaked NPC thoughts from visible text</label>
+                <label for="mib_relation_filter"><b data-mib-text="relationFilter" data-mib-title="relationFilterHint">Relationship Filter</b></label>
+                <select id="mib_relation_filter">
+                    <option value="top3" data-mib-opt="relationTop3">Top 3</option>
+                    <option value="top1" data-mib-opt="relationTop1">Top 1</option>
+                    <option value="changed" data-mib-opt="relationChanged">Changed only</option>
+                    <option value="all" data-mib-opt="relationAll">All</option>
+                </select>
             </div>
 
             <div class="mib-setting-row">
-                <input type="checkbox" id="mib_show_nsfw" />
-                <label for="mib_show_nsfw">Show NSFW section</label>
+                <input type="checkbox" id="mib_rel_history" />
+                <label for="mib_rel_history" data-mib-text="relHistory" data-mib-title="relHistoryHint">Relationship history chart</label>
             </div>
+
+            <div class="mib-group-title" data-mib-text="groupData">Data</div>
 
             <div class="mib-setting-row">
                 <input type="checkbox" id="mib_thoughts_enabled" />
-                <label for="mib_thoughts_enabled"><span>Enable NPC Thoughts</span></label>
-            </div>
-
-            <div class="mib-setting-row">
-                <input type="checkbox" id="mib_inject_notes" />
-                <label for="mib_inject_notes"><span>Отправлять блокнот модели</span></label>
+                <label for="mib_thoughts_enabled" data-mib-text="thoughtsEnabled" data-mib-title="thoughtsHint">Enable NPC Thoughts</label>
             </div>
 
             <div class="mib-setting-row">
                 <input type="checkbox" id="mib_chronicle_enabled" />
-                <label for="mib_chronicle_enabled">Enable Chronicle</label>
+                <label for="mib_chronicle_enabled" data-mib-text="chronicleEnabled" data-mib-title="chronicleHint">Enable Chronicle</label>
             </div>
 
-            <div class="mib-setting-row">
-                <label for="mib_chronicle_limit"><b>Chronicle Event Limit</b></label>
+            <div class="mib-setting-row mib-setting-row-indent">
+                <label for="mib_chronicle_limit"><b data-mib-text="chronicleLimit" data-mib-title="chronicleLimitHint">Chronicle Event Limit</b></label>
                 <select id="mib_chronicle_limit">
-                    <option value="5">5 events</option>
-                    <option value="10">10 events</option>
-                    <option value="15">15 events</option>
-                    <option value="25">25 events</option>
+                    <option value="5">5</option>
+                    <option value="10">10</option>
+                    <option value="15">15</option>
+                    <option value="25">25</option>
                 </select>
             </div>
 
             <div class="mib-setting-row">
-                <label for="mib_relation_filter"><b>Relationship Filter</b></label>
-                <select id="mib_relation_filter">
-                    <option value="top3">Top 3</option>
-                    <option value="top1">Top 1</option>
-                    <option value="changed">Changed only</option>
-                    <option value="all">All</option>
+                <input type="checkbox" id="mib_show_nsfw" />
+                <label for="mib_show_nsfw" data-mib-text="showNsfw" data-mib-title="showNsfwHint">Show NSFW section</label>
+            </div>
+
+            <div class="mib-setting-row">
+                <input type="checkbox" id="mib_hide_raw" />
+                <label for="mib_hide_raw" data-mib-text="hideRaw" data-mib-title="hideRawHint">Hide raw XML from messages</label>
+            </div>
+
+            <div class="mib-setting-row">
+                <input type="checkbox" id="mib_hide_thought_leaks" />
+                <label for="mib_hide_thought_leaks" data-mib-text="hideThoughtLeaks" data-mib-title="hideThoughtLeaksHint">Hide leaked NPC thoughts from visible text</label>
+            </div>
+
+            <div class="mib-setting-row">
+                <input type="checkbox" id="mib_hide_chronicle_leaks" />
+                <label for="mib_hide_chronicle_leaks" data-mib-text="hideChronicleLeaks" data-mib-title="hideChronicleLeaksHint">Hide chronicle echoes in the text</label>
+            </div>
+
+            <div class="mib-setting-row">
+                <label for="mib_context_keep"><b data-mib-text="contextKeep" data-mib-title="contextKeepHint">XML in the model context</b></label>
+                <select id="mib_context_keep">
+                    <option value="0" data-mib-opt="keepAll">Everything, as before</option>
+                    <option value="3" data-mib-opt="keep3">Last 3 replies</option>
+                    <option value="2" data-mib-opt="keep2">Last 2 replies</option>
+                    <option value="1" data-mib-opt="keep1">Last reply</option>
                 </select>
             </div>
 
-            <div id="mib_status" class="mib-status">
-                Extension is inactive.
+            <div class="mib-group-title" data-mib-text="groupPrompt">Prompt</div>
+
+            <div class="mib-setting-row">
+                <label for="mib_content_lang"><b data-mib-text="contentLang" data-mib-title="contentLangHint">Block data language</b></label>
+                <select id="mib_content_lang">
+                    <option value="auto" data-mib-opt="contentLangAuto">Same as the story</option>
+                    <option value="ru">Русский</option>
+                    <option value="en">English</option>
+                    <option value="uk">Українська</option>
+                    <option value="de">Deutsch</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                    <option value="it">Italiano</option>
+                    <option value="pt">Português</option>
+                    <option value="pl">Polski</option>
+                    <option value="tr">Türkçe</option>
+                    <option value="zh">中文</option>
+                    <option value="ja">日本語</option>
+                    <option value="ko">한국어</option>
+                </select>
             </div>
 
-            <div id="mib_state_display" class="mib-state-display">
-                <b id="mib_state_label">Current State:</b>
-                <div id="mib_state_summary" class="mib-state-summary">No state loaded.</div>
+            <div class="mib-setting-row">
+                <input type="checkbox" id="mib_inject_notes" />
+                <label for="mib_inject_notes" data-mib-text="injectNotes" data-mib-title="injectNotesHint">Inject notes into prompt</label>
+            </div>
+
+            <div class="mib-group-title" data-mib-text="groupTools">Maintenance</div>
+
+            <div class="mib-button-row">
+                <div class="menu_button" id="mib_reprocess_chat" data-mib-text="reprocess">Reprocess Chat</div>
+                <div class="menu_button" id="mib_reset_state" data-mib-text="resetState">Reset chronicle edits</div>
             </div>
 
             <div class="mib-button-row">
-                <div class="menu_button" id="mib_reset_state">Reset State</div>
-                <div class="menu_button" id="mib_reprocess_chat">Reprocess Chat</div>
+                <div class="menu_button" id="mib_export_data" data-mib-text="exportData">Export Data</div>
+                <div class="menu_button" id="mib_import_data" data-mib-text="importData">Import Data</div>
             </div>
 
             <div class="mib-setting-row">
-                <label for="mib_font_size"><b>Font Size</b></label>
-                <select id="mib_font_size">
-                    <option value="small">Small</option>
-                    <option value="normal">Normal</option>
-                    <option value="large">Large</option>
-                    <option value="xlarge">Extra large</option>
-                </select>
-            </div>
-
-            <div class="mib-setting-row">
-                <label><b>Custom CSS</b></label>
-                <div class="menu_button" id="mib_toggle_custom_css">Custom CSS</div>
+                <label for="mib_toggle_custom_css"><b data-mib-text="customCss">Custom CSS</b></label>
+                <div class="menu_button" id="mib_toggle_custom_css" data-mib-text="customCss">Custom CSS</div>
             </div>
 
             <div class="mib-css-presets">
-                <div class="menu_button mib-css-preset" data-mib-css-preset="compactThin">Compact thin</div>
-                <div class="menu_button mib-css-preset" data-mib-css-preset="biggerText">Bigger text</div>
-                <div class="menu_button mib-css-preset" data-mib-css-preset="transparent">Transparent</div>
-                <div class="menu_button mib-css-preset" data-mib-css-preset="highContrast">High contrast</div>
-                <div class="menu_button mib-css-preset" data-mib-css-preset="purpleGlow">Purple glow</div>
+                <div class="menu_button mib-css-preset" data-mib-css-preset="compactThin" data-mib-text="cssPresetCompactThin">Compact thin</div>
+                <div class="menu_button mib-css-preset" data-mib-css-preset="biggerText" data-mib-text="cssPresetBiggerText">Bigger text</div>
+                <div class="menu_button mib-css-preset" data-mib-css-preset="transparent" data-mib-text="cssPresetTransparent">Transparent</div>
+                <div class="menu_button mib-css-preset" data-mib-css-preset="highContrast" data-mib-text="cssPresetHighContrast">High contrast</div>
+                <div class="menu_button mib-css-preset" data-mib-css-preset="purpleGlow" data-mib-text="cssPresetPurpleGlow">Purple glow</div>
             </div>
 
             <div id="mib_custom_css_block" class="mib-custom-css-block" style="display:none;">
                 <textarea id="mib_custom_css_input" class="mib-custom-css-input" spellcheck="false"></textarea>
                 <div class="mib-button-row">
-                    <div class="menu_button" id="mib_save_custom_css">Save CSS</div>
-                    <div class="menu_button" id="mib_clear_custom_css">Clear CSS</div>
+                    <div class="menu_button" id="mib_save_custom_css" data-mib-text="saveCustomCss">Save CSS</div>
+                    <div class="menu_button" id="mib_clear_custom_css" data-mib-text="clearCustomCss">Clear CSS</div>
                 </div>
             </div>
 
-            <div class="mib-button-row">
-                <div class="menu_button" id="mib_export_data">Export Data</div>
-                <div class="menu_button" id="mib_import_data">Import Data</div>
-            </div>
+            <div class="mib-footnote">Mom Infoblock 2.4.1</div>
 
             <input type="file" id="mib_import_file" accept=".json,application/json" style="display:none;" />
         </div>

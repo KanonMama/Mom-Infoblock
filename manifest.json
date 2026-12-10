@@ -5,7 +5,8 @@
   "optional": [],
   "js": "index.js",
   "css": "style.css",
-  "version": "2.2.2",
+  "version": "2.4.1",
   "minimum_client_version": "1.13.0",
-  "homePage": "https://github.com/KanonMama/Mom-Infoblock"
+  "homePage": "https://github.com/KanonMama/Mom-Infoblock",
+  "auto_update": true
 }
